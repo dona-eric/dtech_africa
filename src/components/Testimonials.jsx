@@ -3,49 +3,50 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-// Utilisation d'une image placeholder pour le moment
-const client1 = "https://via.placeholder.com/150";
-const client2 = "https://via.placeholder.com/150";
-
-// Utilisation de placeholders pour les logos des partenaires
-const partner1 = "https://via.placeholder.com/200x100";
-const partner2 = "https://via.placeholder.com/200x100";
-const partner3 = "https://via.placeholder.com/200x100";
-const partner4 = "https://via.placeholder.com/200x100";
-const partner5 = "https://via.placeholder.com/200x100";
-
-// Données des témoignages (ajustées pour la perspective d'entreprise)
+// Données des témoignages avec des images d'avatar en ligne
 const testimonialsData = [
-  { 
-    id: 1, 
-    quote: "La solution d'IA que Dtech Africa a développée pour nous a non seulement optimisé nos opérations, mais elle a aussi ouvert de nouvelles opportunités de marché. Leur expertise est inégalable.", 
-    author: "Fatou Diop", 
-    role: "Directrice de l'Innovation, TechHub", 
-    image: client1 
+  {
+    id: 1,
+    quote: "L'équipe de DTECH Africa a révolutionné notre présence en ligne. Leur approche stratégique et leur expertise technique ont dépassé nos attentes.",
+    author: "Amadou Diallo",
+    role: "Directeur Général, Groupe Diallo & Fils",
+    image: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=faces&q=80"
   },
-  { 
-    id: 2, 
-    quote: "Leur approche collaborative et leur sens du détail nous ont permis de lancer notre application mobile dans les temps et au-delà de nos attentes. Un partenariat stratégique indispensable.", 
-    author: "Jean Marc", 
-    role: "CEO, Innovate Corp.", 
-    image: client2 
+  {
+    id: 2,
+    quote: "Un service client exceptionnel et une équipe réactive. Notre site e-commerce a vu ses ventes augmenter de 150% après leur intervention.",
+    author: "Aïssatou Bâ",
+    role: "Fondatrice, Mode Africaine Élégante",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=faces&q=80"
   },
-  { 
-    id: 3, 
-    quote: "Nous cherchions une équipe capable de transformer des données complexes en outils visuels pour nos clients. Dtech Africa a livré un tableau de bord intuitif qui a révolutionné nos analyses.", 
-    author: "Amina Touré", 
-    role: "Responsable Data, Global Solutions", 
-    image: client1 
+  {
+    id: 3,
+    quote: "Leur expertise en développement d'applications mobiles est tout simplement impressionnante. Livraison dans les délais et qualité irréprochable.",
+    author: "Koffi Mensah",
+    role: "PDG, Tech Solutions Africa",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=faces&q=80"
+  },
+  {
+    id: 4,
+    quote: "Formation professionnelle de haute qualité. Nos équipes ont pu rapidement maîtriser les outils et technologies enseignés.",
+    author: "Fatoumata Keita",
+    role: "DRH, Entreprise Générale des Bâtiments",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop&crop=faces&q=80"
+  },
+  {
+    id: 5,
+    quote: "Un accompagnement personnalisé qui a permis à notre startup de se lancer avec des bases solides. Vraiment professionnel !",
+    author: "Idriss Diop",
+    role: "Co-fondateur, AgriTech Solutions",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=faces&q=80"
+  },
+  {
+    id: 6,
+    quote: "Leur approche centrée utilisateur a totalement transformé notre application. Les retours de nos clients sont extrêmement positifs.",
+    author: "Aminata Bamba",
+    role: "Chef de Projet Digital, Innovation Lab",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=faces&q=80"
   }
-];
-
-// Logos des partenaires (réels ou fictifs)
-const partners = [
-  { id: 1, logo: partner1, alt: "Logo Partenaire 1" },
-  { id: 2, logo: partner2, alt: "Logo Partenaire 2" },
-  { id: 3, logo: partner3, alt: "Logo Partenaire 3" },
-  { id: 4, logo: partner4, alt: "Logo Partenaire 4" },
-  { id: 5, logo: partner5, alt: "Logo Partenaire 5" },
 ];
 
 const TestimonialCard = ({ quote, author, role, image }) => (
@@ -77,46 +78,33 @@ const TestimonialCard = ({ quote, author, role, image }) => (
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="bg-gray-50 dark:bg-slate-900 py-16 lg:py-24">
-      <div className="container mx-auto px-6">
-        
-        {/* En-tête de la section */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+    <section className="py-16 md:py-24 bg-white dark:bg-slate-900">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <span className="inline-block px-4 py-1.5 text-xs font-medium bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-300 rounded-full mb-4">
+            Témoignages
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
             Ce que nos clients disent de nous
           </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-            Notre succès se mesure à l'impact que nous avons sur la croissance et l'innovation de nos clients.
+          <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+            Découvrez les retours de nos clients satisfaits qui ont fait confiance à nos solutions innovantes.
           </p>
         </div>
 
         {/* Grille des témoignages */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonialsData.map((testimonial) => (
-            <TestimonialCard key={testimonial.id} {...testimonial} />
+            <motion.div
+              key={testimonial.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-50px" }}
+            >
+              <TestimonialCard {...testimonial} />
+            </motion.div>
           ))}
-        </div>
-
-        {/* Section Partenaires */}
-        <div className="mt-20">
-          <h4 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">
-            Ils nous font confiance
-          </h4>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 lg:gap-16 opacity-70">
-            {partners.map((partner) => (
-              <motion.img
-                key={partner.id}
-                src={partner.logo}
-                alt={partner.alt}
-                className="w-24 md:w-32 h-auto grayscale hover:grayscale-0 transition-all duration-300 cursor-pointer"
-                whileHover={{ scale: 1.1 }}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>

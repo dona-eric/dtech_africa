@@ -12,7 +12,7 @@ const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Formations = lazy(() => import('./pages/Formations'));
-const Portfolio = lazy(() => import('./pages/Portfolio'));
+const Projects = lazy(() => import('./pages/Projects'));
 const Insights = lazy(() => import('./pages/Insights')); // Nouvelle page
 const Contact = lazy(() => import('./pages/Contact'));
 
@@ -33,9 +33,10 @@ export default function App() {
           }>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
               <Route path="/formations" element={<Formations />} />
-              <Route path="/portfolio" element={<Portfolio />} />
+              <Route path="/projects" element={<Projects />} />
               <Route path="/insights" element={<Insights />} /> {/* Route pour la nouvelle page */}
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<Home/>} />

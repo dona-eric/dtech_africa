@@ -92,11 +92,11 @@ const FormationCard = ({ formation, index }) => (
     <div className="space-y-3 text-sm">
       <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
         <Clock size={16} className="text-indigo-500" />
-        <span>Durée : **{formation.duration}**</span>
+        <span>Durée : <strong>{formation.duration}</strong></span>
       </div>
       <div className="flex items-start gap-2 text-gray-700 dark:text-gray-300">
         <User size={16} className="text-indigo-500 mt-1" />
-        <span>Pour qui ? **{formation.target}**</span>
+        <span>Pour qui ? <strong>{formation.target}</strong></span>
       </div>
     </div>
     
@@ -108,7 +108,7 @@ const FormationCard = ({ formation, index }) => (
         {formation.skills.map((skill) => (
           <span 
             key={skill}
-            className="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-xs font-medium text-gray-600 dark:text-gray-400"
+            className="px-3 py-1 bg-gray-100 dark:bg-slate-700 rounded-full text-xs font-medium text-gray-600 dark:text-gray-400 hover:bg-green-200 dark:hover:bg-green-600 transition-colors"
           >
             {skill}
           </span>

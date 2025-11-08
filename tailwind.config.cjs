@@ -4,14 +4,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          DEFAULT: "#6d28d9", // violet premium (purple-700)
-          light: "#8b5cf6",   // variante claire
-          dark: "#4c1d95",    // variante foncée
+        primary: {
+          DEFAULT: '#0A2540', // Un bleu nuit très professionnel
+          light: '#3B5E8C',   // Une nuance plus claire pour les accents
+          dark: '#061A2E',    // Une nuance plus foncée pour les fonds
         },
-        fontFamily: {
+        accent: {
+          DEFAULT: '#4F46E5', // Un indigo vibrant pour les CTA (similaire à l'ancien)
+          hover: '#4338CA',   // Pour le survol
+        }
+      },
+      fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui']
-      }
       }
     },
   },

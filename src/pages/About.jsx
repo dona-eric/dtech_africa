@@ -9,7 +9,14 @@ import {
   Award,
   Star,
   BookOpen,
-  Briefcase
+  Briefcase,
+  Code,
+  Handshake,
+  BrainCircuit,
+  Smartphone,
+  Cloud,
+  LinkIcon,
+  LinkedinIcon
 } from 'lucide-react';
 import eric from "../assets/team-eric.jpg";
 import raymond from "../assets/raymn.jpeg";
@@ -19,20 +26,23 @@ import touss from "../assets/touss.jpeg";
 const SECTIONS = [
   { id: 'mission', label: 'Notre Mission', icon: Target },
   { id: 'team', label: 'Notre Équipe', icon: Users },
-  { id: 'valeurs', label: 'Nos Valeurs', icon: Award }
+  { id: 'valeurs', label: 'Nos Valeurs', icon: Award },
+  { id: 'expertise', label: 'Notre Expertise', icon: Briefcase }
 ];
 
 // Données de l'équipe
 const TEAM_DATA = [
   {
     id: 1,
-    name: "Éric KOULODJI",
-    title: "Co-Founder & Data Scientist Lead",
-    bio: "Data Scientist et ML Engineer passionné, Éric est le cerveau derrière nos solutions de données, spécialisé dans l'IA et le machine learning. Il est dévoué à transformer les données en valeur business concrète.",
-    image: eric, // Remplacez par l'URL de la photo
+    name: "Dona Eric KOULODJI",
+    title: "Founder & Data Scientist Lead",
+    bio: "Data Scientist et ML Engineer passionné, Dona est le cerveau derrière nos solutions de données, spécialisé dans l'IA et le machine learning. Il est dévoué à transformer les données en valeur business concrète.",
+    image: eric,
     skills: ["Data Science", "Machine Learning", "Python", "IA"],
     icon: Rocket,
-    color: "from-blue-500 to-cyan-500"
+    color: "from-blue-500 to-cyan-500",
+    link: "https://www.linkedin.com/in/dona-erick",
+    LinkIcon: LinkedinIcon
   },
   {
     id: 2,
@@ -42,8 +52,22 @@ const TEAM_DATA = [
     image: raymond,
     skills: ["Développement Web", "Architecture Cloud", "Sécurité"],
     icon: Code,
-    color: "from-green-500 to-emerald-500"
+    color: "from-green-500 to-emerald-500",
+    link: "https://www.linkedin.com/in/adéniran",
+    LinkIcon: LinkedinIcon
   },
+  {
+    id: 3,
+    name: "Toussaint TOVITCHEDE",
+    title: "Co-Founder & Data Analyst",
+    bio: "Spécialiste en analyse de donnee orienté bussiness intellingence, Toussaint transforme les idées en solutions fonctionnelles et performantes. Son expertise garantit que nos produits sont livrés à temps et dépassent les attentes.",
+    image: touss,
+    skills: ["Business Analyst", "Statistics", "Data Analysis", "Data Visualization"],
+    icon: Briefcase,
+    color: "from-purple-500 to-pink-500",
+    link: "https://www.linkedin.com/in/toussaint-tovitchede",
+    LinkIcon: LinkedinIcon
+  }
 ];
 
 // Données des valeurs de l'entreprise
@@ -66,12 +90,41 @@ const VALUES_DATA = [
   },
   {
     id: 3,
-    title: "Responsabilité",
+    title: "Partenariat",
     description: "Nous sommes des partenaires fiables et transparents. Notre objectif est de construire des relations de confiance et d'agir avec intégrité à chaque étape.",
-    icon: BookOpen,
+    icon: Handshake,
     color: "text-purple-400",
     bgGradient: "from-purple-600/20 to-pink-600/20"
   }
+];
+
+// Données de l'expertise
+const EXPERTISE_DATA = [
+  {
+    id: 1,
+    title: "Science des Données & IA",
+    description: "Nous transformons les données brutes en informations stratégiques et en solutions d'IA pour optimiser vos opérations et stimuler l'innovation.",
+    icon: BrainCircuit,
+  },
+  {
+    id: 2,
+    title: "Développement Web & Mobile",
+    description: "Nous créons des applications sur mesure, performantes et intuitives, conçues pour offrir une expérience utilisateur exceptionnelle sur toutes les plateformes.",
+    icon: Smartphone,
+  },
+  {
+    id: 3,
+    title: "Architecture Cloud & DevOps",
+    description: "Nous bâtissons des infrastructures cloud robustes, sécurisées et évolutives, en automatisant les déploiements pour garantir une performance optimale.",
+    icon: Cloud,
+  },
+  {
+    id: 4,
+    title:'Formation et Coaching',
+    description: "Nous formons et coachons les jeunes africains pour les aider à développer des solutions numériques sur mesure qui stimulent la croissance et l'innovation.",
+    icon: BookOpen,
+  }
+
 ];
 
 // Composants (basés sur votre code, adaptés)
@@ -79,12 +132,12 @@ const NavigationTab = ({ section, isActive, onClick }) => (
   <button
     onClick={onClick}
     className={`
-      flex items-center gap-2 px-6 py-3 rounded-xl font-medium 
-      transition-all duration-300 transform hover:scale-105
-      focus:outline-none focus:ring-2 focus:ring-indigo-400
-      ${isActive
-        ? 'bg-indigo-600 text-white shadow-lg scale-105'
-        : 'bg-white/10 text-gray-300 dark:text-gray-400 hover:bg-white/20 hover:text-white dark:hover:text-gray-200'
+      flex items-center gap-3 pb-4 font-semibold border-b-2 transition-all duration-300
+      focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-t-md
+      ${
+        isActive
+          ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
+          : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500'
       }
     `}
     aria-pressed={isActive}
@@ -96,7 +149,7 @@ const NavigationTab = ({ section, isActive, onClick }) => (
 
 const TeamCard = ({ member, index }) => (
   <div 
-    className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 flex flex-col items-center text-center transition-all duration-300 transform hover:scale-105 group"
+    className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-2xl p-8 flex flex-col items-center text-center transition-all duration-300 transform hover:-translate-y-2 group"
     style={{ animationDelay: `${index * 0.15}s` }}
   >
     <img 
@@ -117,12 +170,17 @@ const TeamCard = ({ member, index }) => (
         </span>
       ))}
     </div>
+    <div className="flex items-center gap-2 mt-4">
+      <a href={member.link} target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-500 transition-colors">
+        <member.LinkIcon className="w-5 h-5" />
+      </a>
+    </div>
   </div>
 );
 
 const ValueCard = ({ value, index }) => (
   <div 
-    className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 text-center transition-all duration-300 transform hover:scale-105 group"
+    className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center transition-all duration-300 transform hover:-translate-y-2 group"
     style={{ animationDelay: `${index * 0.15}s` }}
   >
     <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-indigo-100 dark:bg-indigo-900/40 group-hover:scale-110 transition-transform`}>
@@ -133,6 +191,23 @@ const ValueCard = ({ value, index }) => (
     </h3>
     <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
       {value.description}
+    </p>
+  </div>
+);
+
+const ExpertiseCard = ({ expertise, index }) => (
+  <div 
+    className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg hover:shadow-2xl p-8 text-center transition-all duration-300 transform hover:-translate-y-2 group"
+    style={{ animationDelay: `${index * 0.15}s` }}
+  >
+    <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-indigo-100 dark:bg-indigo-900/40 group-hover:scale-110 transition-transform`}>
+      <expertise.icon className={`w-8 h-8 text-indigo-600 dark:text-indigo-400`} />
+    </div>
+    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-indigo-600 transition-colors">
+      {expertise.title}
+    </h3>
+    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+      {expertise.description}
     </p>
   </div>
 );
@@ -148,10 +223,10 @@ const SectionContent = ({ activeSection }) => {
             </h2>
             <div className="max-w-4xl mx-auto text-lg leading-relaxed text-gray-700 dark:text-gray-300 space-y-6 text-center">
               <p>
-                Chez Dtech Africa, nous ne nous contentons pas de créer des technologies. Notre mission est de <span className="text-indigo-600 dark:text-indigo-400 font-semibold">transformer les entreprises africaines</span> en leur fournissant des solutions numériques sur mesure qui stimulent la croissance et l'innovation.
+                Chez DTech Africa, nous ne nous contentons pas de créer des technologies. Notre mission est de <span className="text-indigo-600 dark:text-indigo-400 font-semibold">transformer les entreprises africaines</span> en leur fournissant des solutions numériques sur mesure qui stimulent la croissance et l'innovation.
               </p>
               <p>
-                Nous croyons au pouvoir de la **data science** et du **développement logiciel** pour résoudre les défis les plus complexes et pour créer un impact mesurable sur la vie des gens. Chaque projet est une opportunité de construire un avenir numérique plus intelligent et plus efficace pour le continent.
+                Nous croyons au pouvoir de la <span className="text-indigo-600 dark:text-indigo-400 font-semibold">data </span> et du <span className="text-indigo-600 dark:text-indigo-400 font-semibold">développement logiciel</span> pour résoudre les défis les plus complexes et pour créer un impact mesurable sur la vie des gens. Chaque projet est une opportunité de construire un avenir numérique plus intelligent et plus efficace pour le continent.
               </p>
             </div>
           </div>
@@ -163,7 +238,7 @@ const SectionContent = ({ activeSection }) => {
             <h2 className="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">
               L'Équipe derrière la vision
             </h2>
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
               {TEAM_DATA.map((member, index) => (
                 <TeamCard key={member.id} member={member} index={index} />
               ))}
@@ -180,6 +255,20 @@ const SectionContent = ({ activeSection }) => {
             <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
               {VALUES_DATA.map((value, index) => (
                 <ValueCard key={value.id} value={value} index={index} />
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'expertise':
+        return (
+          <div className="space-y-8 animate-fade-in-up">
+            <h2 className="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">
+              Notre Savoir-Faire
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {EXPERTISE_DATA.map((expertise, index) => (
+                <ExpertiseCard key={expertise.id} expertise={expertise} index={index} />
               ))}
             </div>
           </div>
@@ -230,8 +319,10 @@ const About = () => {
             Nous sommes une équipe de passionnés qui bâtissent l'avenir numérique de l'Afrique.
           </p>
         </div>
-        <nav className="flex flex-wrap justify-center gap-4 mb-12" role="tablist">
+        <nav className="border-b border-slate-200 dark:border-slate-700 mb-16" role="tablist">
+          <div className="flex justify-center gap-8 -mb-px">
           {memoizedTabs}
+          </div>
         </nav>
       </header>
       <main className="container mx-auto px-6 lg:px-12 pb-20">

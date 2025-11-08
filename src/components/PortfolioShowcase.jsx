@@ -6,12 +6,42 @@ import 'react-image-lightbox/style.css'
 const categories = ['Tous', 'Web', 'Data & IA', 'Mobile']
 
 const allProjects = [
-  { img: '/portfolio-ecommerce.jpg', title: 'E-commerce pour PME', desc: 'Site e-commerce et intégration paiement.', category: 'Web' },
-  { img: '/portfolio-dashboard.jpg', title: 'Dashboard data', desc: 'Tableau de bord interactif pour prise de décision.', category: 'Data & IA' },
-  { img: '/portfolio-chatbot.jpg', title: 'Chatbot éducatif', desc: 'Assistant IA pour supports pédagogiques.', category: 'Data & IA' },
-  { img: '/portfolio-ml.jpg', title: 'Projet Machine Learning', desc: 'Prédictions et analyses avancées.', category: 'Data & IA' },
-  { img: '/portfolio-webapp.jpg', title: 'Application Web sur-mesure', desc: 'Solution complète pour startup.', category: 'Web' },
-  { img: '/portfolio-mobileapp.jpg', title: 'Application Mobile', desc: 'App Android & iOS pour gestion clients.', category: 'Mobile' },
+  { 
+    img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&auto=format&fit=crop&q=80', 
+    title: 'E-commerce pour PME', 
+    desc: 'Site e-commerce et intégration paiement.', 
+    category: 'Web' 
+  },
+  { 
+    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80', 
+    title: 'Dashboard data', 
+    desc: 'Tableau de bord interactif pour prise de décision.', 
+    category: 'Data & IA' 
+  },
+  { 
+    img: 'https://images.unsplash.com/photo-1633356122102-3fe601e05bd2?w=800&auto=format&fit=crop&q=80', 
+    title: 'Chatbot éducatif', 
+    desc: 'Assistant IA pour supports pédagogiques.', 
+    category: 'Data & IA' 
+  },
+  { 
+    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80', 
+    title: 'Projet Machine Learning', 
+    desc: 'Prédictions et analyses avancées.', 
+    category: 'Data & IA' 
+  },
+  { 
+    img: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&auto=format&fit=crop&q=80', 
+    title: 'Application Web sur-mesure', 
+    desc: 'Solution complète pour startup.', 
+    category: 'Web' 
+  },
+  { 
+    img: 'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&auto=format&fit=crop&q=80', 
+    title: 'Application Mobile', 
+    desc: 'App Android & iOS pour gestion clients.', 
+    category: 'Mobile' 
+  },
 ]
 
 export default function Portfolio() {

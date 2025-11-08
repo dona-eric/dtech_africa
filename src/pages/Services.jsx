@@ -2,118 +2,85 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from 'react-router-dom';
 import {
   Code,
   Database,
   Shield,
-  BookOpen,
-  ArrowRight,
-  Monitor,
   Cloud,
-  Layers,
-  Activity,
-  UserCheck,
+  ArrowRight,
+  Search,
+  Rocket,
+  TrendingUp
 } from "lucide-react";
 
-// Updated services data with more detail and new icons
+// Données des services
 const services = [
-  {
-    title: "Développement Logiciel",
-    description: "Conception et création d'applications web et mobiles sur mesure pour répondre à vos défis métiers et vous donner un avantage concurrentiel.",
-    icon: <Monitor size={36} className="text-indigo-600 dark:text-indigo-400" />,
-    color: "bg-indigo-100 dark:bg-indigo-900",
-  },
-  {
-    title: "Intelligence Artificielle & Data",
-    description: "Exploitation de vos données pour en extraire des insights exploitables. Nous développons des solutions d'IA et de Machine Learning pour automatiser et optimiser vos processus.",
-    icon: <Database size={36} className="text-purple-600 dark:text-purple-400" />,
-    color: "bg-purple-100 dark:bg-purple-900",
-  },
-  {
-    title: "Cybersécurité",
-    description: "Protection de votre infrastructure et de vos données sensibles. Nos experts en cybersécurité auditent vos systèmes et mettent en place des protocoles de défense robustes.",
-    icon: <Shield size={36} className="text-red-600 dark:text-red-400" />,
-    color: "bg-red-100 dark:bg-red-900",
-  },
-  {
-    title: "Déploiement Cloud",
-    description: "Migration, gestion et optimisation de vos applications sur des plateformes cloud comme AWS, Azure et Google Cloud pour une évolutivité et une fiabilité maximales.",
-    icon: <Cloud size={36} className="text-sky-600 dark:text-sky-400" />,
-    color: "bg-sky-100 dark:bg-sky-900",
-  },
+  { title: "Développement sur Mesure", description: "Création d'applications web et mobiles performantes, conçues pour répondre précisément à vos besoins.", icon: Code },
+  { title: "Science des Données & IA", description: "Transformation de vos données en insights stratégiques grâce à l'IA et au Machine Learning.", icon: Database },
+  { title: "Cybersécurité & Audit", description: "Protection de vos actifs numériques avec des audits de sécurité et des stratégies de défense robustes.", icon: Shield },
+  { title: "Architecture Cloud & DevOps", description: "Conception d'infrastructures cloud évolutives et automatisation de vos déploiements pour une efficacité maximale.", icon: Cloud },
 ];
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
+  hidden: { opacity: 0, y: 20 },
   visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.6,
-    },
+    opacity: 1, y: 0,
+    transition: { delay: i * 0.1, duration: 0.5, ease: 'easeOut' },
   }),
 };
 
 export default function Services() {
   return (
-    <section id="services" className="bg-gray-50 dark:bg-slate-900 py-16 lg:py-24">
-      <div className="container mx-auto px-6">
-        <header className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Nos Services
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
-            Nous offrons une gamme complète de services technologiques pour aider votre entreprise à se transformer et à innover.
-          </p>
-        </header>
+    <div className="bg-white dark:bg-primary-dark text-slate-800 dark:text-slate-200 min-h-screen">
+      {/* En-tête */}
+      <header className="text-center py-28 px-6 border-b dark:border-slate-800 bg-slate-50 dark:bg-primary">
+        <motion.h1 initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}
+          className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white mb-4">
+          Services Technologiques
+        </motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 0.7 }}
+          className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+          Nous offrons une gamme complète de services pour transformer vos idées en solutions numériques robustes et performantes.
+        </motion.p>
+      </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Grille des Services */}
+      <main className="container mx-auto px-6 py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {services.map((service, idx) => (
             <motion.div
               key={idx}
-              className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-transparent dark:border-slate-700
-                         transform transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
+              className="group bg-white dark:bg-primary rounded-lg border dark:border-slate-200 dark:border-slate-800 p-8 transition-all duration-300 hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-2xl"
+              variants={cardVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               custom={idx}
-              variants={cardVariants}
             >
-              <div className={`p-4 rounded-xl inline-block mb-6 ${service.color}`}>
-                {service.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{service.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 text-sm">{service.description}</p>
+              <service.icon className="w-10 h-10 text-accent dark:text-accent mb-6" />
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">{service.title}</h3>
+              <p className="text-slate-500 dark:text-slate-400 mb-6">{service.description}</p>
+              <Link to="/contact" className="inline-flex items-center gap-2 font-semibold text-slate-500 dark:text-slate-400 group-hover:text-accent dark:group-hover:text-accent transition-colors">
+                Discuter de votre projet <ArrowRight size={16} className="transform group-hover:translate-x-1 transition-transform"/>
+              </Link>
             </motion.div>
           ))}
         </div>
+      </main>
 
-        {/* Call to Action section */}
-        <div className="text-center mt-20">
-          <motion.div
-            className="bg-indigo-600 dark:bg-indigo-800 text-white rounded-2xl p-8 lg:p-12"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h3 className="text-2xl md:text-3xl font-bold mb-4">
-              Prêt à discuter de votre projet ?
-            </h3>
-            <p className="text-lg mb-6 max-w-2xl mx-auto">
-              Contactez notre équipe pour une consultation gratuite et un devis personnalisé.
-            </p>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 font-semibold rounded-full shadow-lg hover:scale-105 transition-transform"
-            >
-              Commencer un projet
-              <ArrowRight size={20} />
-            </a>
-          </motion.div>
+      {/* Appel à l'action */}
+      <section className="py-24 px-6 border-t dark:border-slate-800 bg-slate-50 dark:bg-primary">
+        <div className="container mx-auto text-center">
+          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Prêt à démarrer ?</h2>
+          <p className="text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-8">
+            Contactez-nous dès aujourd'hui pour une consultation gratuite et découvrez comment nous pouvons vous aider à atteindre vos objectifs.
+          </p>
+          <Link to="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-accent text-white font-semibold rounded-lg shadow-lg hover:bg-accent-hover hover:scale-105 transition-all duration-300">
+              Demander un devis
+          </Link>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
