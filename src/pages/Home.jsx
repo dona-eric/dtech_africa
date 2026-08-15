@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 // Importation des sections comme composants
 import HeroSection from '../components/HeroSection';
 import ServicesShowcase from '../components/ServicesShowcase';
+import AboutSection from '../components/AboutSection';
 import ProjectsShowcase from '../components/PortfolioShowcase';
 import Testimonials from '../components/Testimonials';
 import CtaSection from '../components/CtaSection';
@@ -30,6 +31,17 @@ export default function Home() {
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-indigo-200 to-transparent dark:via-indigo-900/30"></div>
         <ServicesShowcase />
       </motion.section>
+
+      {/* 3. À propos / Philosophie */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <AboutSection />
+      </motion.section>
+
 
       {/* 3. Projets */}
       <motion.section

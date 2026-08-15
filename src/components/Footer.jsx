@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="space-y-6">
             <div className="flex items-center space-x-2">
               <span className="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-600 bg-clip-text text-transparent">
-                DTECH AFRICA
+                DTech-Africa
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
@@ -24,16 +24,16 @@ export default function Footer() {
               Nous transformons les idées en solutions numériques performantes.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.linkedin.com/in/dtech-afric" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/dtech-africa" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="LinkedIn">
                 <Linkedin size={20} className="text-gray-300" />
               </a>
               <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Twitter">
                 <Twitter size={20} className="text-gray-300" />
               </a>
-              <a href="mailto:contact@dtech-africa.com" className="p-2 rounded-full bg-gray-800 hover:bg-red-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Email">
+              <a href="mailto:dtech.afrik@gmail.com" className="p-2 rounded-full bg-gray-800 hover:bg-red-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Email">
                 <Mail size={20} className="text-gray-300" />
               </a>
-              <a href="https://www.facebook.com/DTechAfrica" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="Facebook">
+              <a href="https://www.facebook.com/dtech.afrik" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="Facebook">
                 <Facebook size={20} className="text-gray-300" />
               </a>
             </div>
@@ -85,7 +85,7 @@ export default function Footer() {
                 <span className="text-gray-400 text-sm">Atlantique, Abomey-Calavi, Bénin</span>
               </li>
               <li className="flex items-center">
-                <a href="mailto:contact@dtech-africa.com" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
+                <a href="mailto:dtech.afrik@gmail.com" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
                   <Mail className="w-5 h-5 text-indigo-400 mr-3 flex-shrink-0" />
                   contact@dtech-africa.com
                 </a>
@@ -93,7 +93,7 @@ export default function Footer() {
               <li className="flex items-center">
                 <a href="tel:+22941730240" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
                   <Phone className="w-5 h-5 text-indigo-400 mr-3 flex-shrink-0" />
-                  +229 41 73 02 40
+                  +229 01 41 73 02 40
                 </a>
               </li>
               <li className="flex items-start">
@@ -132,7 +132,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-gray-800">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-500 text-sm text-center md:text-left mb-4 md:mb-0">
-              © {currentYear} DTECH AFRICA. Tous droits réservés.
+              © {currentYear} DTech-Africa. Tous droits réservés.
             </p>
             <div className="flex space-x-6">
               <Link to="/mentions-legales" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">
