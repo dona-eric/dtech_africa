@@ -4,7 +4,7 @@
 // les aperçus WhatsApp / LinkedIn / Facebook utilisent les valeurs par défaut de index.html.
 
 import { useEffect } from 'react';
-import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_IMAGE } from '../config/site';
+import { SITE_NAME, DEFAULT_DESCRIPTION, getSiteUrl } from '../config/site';
 
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -36,7 +36,8 @@ function setCanonical(href) {
 export default function usePageMeta({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false } = {}) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Solutions numériques, Data & IA, Formations`;
-    const url = `${SITE_URL}${path}`;
+    const base = getSiteUrl();
+    const url = `${base}${path}`;
 
     document.title = fullTitle;
     setMeta('name', 'description', description);
@@ -44,7 +45,7 @@ export default function usePageMeta({ title, description = DEFAULT_DESCRIPTION, 
     setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', url);
-    setMeta('property', 'og:image', DEFAULT_IMAGE);
+    setMeta('property', 'og:image', `${base}/og-image.jpg`);
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', description);
     setCanonical(url);

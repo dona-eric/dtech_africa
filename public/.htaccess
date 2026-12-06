@@ -1,4 +1,4 @@
-# Configuration Apache (hébergement alwaysdata)
+# Configuration Apache (hébergeurs mutualisés : alwaysdata, o2switch, Hostinger...)
 # Toutes les routes du site (/services, /contact, ...) renvoient index.html,
 # React Router se charge ensuite d'afficher la bonne page.
 

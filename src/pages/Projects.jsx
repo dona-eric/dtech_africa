@@ -6,41 +6,24 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
-  Shield,
-  Car,
-  Zap,
-  BookOpen,
   ArrowRight,
   Users,
   Search,
   X,
-  BrainCircuit,
-  Smartphone,
-  BarChart3,
   Layers,
   FolderKanban,
   Cpu,
 } from 'lucide-react';
 import usePageMeta from '../hooks/usePageMeta';
+import { PROJECTS_DATA, CATEGORY_STYLE } from '../data/projects';
+import ProjectCover from '../components/ProjectCover';
 import { fadeUp, CountUp, TiltCard, AnimatedBlobs } from '../components/ui/motion';
 
 /* ------------------------------------------------------------------ */
 /* Données                                                             */
 /* ------------------------------------------------------------------ */
 
-const PROJECTS_DATA = [
-  { id: 1, title: 'IA de Détection pour VeritaNews', client: 'VeritaNews', description: 'Un système intelligent pour combattre la désinformation en ligne.', technologies: ['Python', 'BERT', 'FastAPI'], category: 'AI/ML', icon: Shield },
-  { id: 2, title: 'App Mobile SafeRoute Bénin', client: 'Ministère des Transports', description: 'Une application pour améliorer la sécurité routière grâce aux alertes communautaires.', technologies: ['React Native', 'Node.js', 'MongoDB'], category: 'Web/Mobile', icon: Car },
-  { id: 3, title: 'Dashboard pour Energo-Tech', client: 'Energo-Tech', description: 'Un tableau de bord pour optimiser la gestion des flottes de véhicules électriques.', technologies: ['Python', 'Streamlit', 'Plotly'], category: 'Data Viz', icon: Zap },
-  { id: 4, title: 'Plateforme E-learning Smart Academy', client: 'Smart Academy Afrique', description: "Une plateforme d'apprentissage en ligne avec recommandation de cours par IA.", technologies: ['React', 'Node.js', 'TensorFlow.js'], category: 'Web/Mobile', icon: BookOpen },
-];
 
-// Apparence de chaque catégorie
-const CATEGORY_STYLE = {
-  'AI/ML': { label: 'IA & Machine Learning', icon: BrainCircuit, gradient: 'from-indigo-500 to-blue-600' },
-  'Web/Mobile': { label: 'Web & Mobile', icon: Smartphone, gradient: 'from-purple-500 to-fuchsia-600' },
-  'Data Viz': { label: 'Data Visualisation', icon: BarChart3, gradient: 'from-emerald-500 to-teal-600' },
-};
 
 const CATEGORIES = ['Tous', ...Object.keys(CATEGORY_STYLE)];
 const ALL_TECHNOLOGIES = [...new Set(PROJECTS_DATA.flatMap((p) => p.technologies))].sort((a, b) => a.localeCompare(b));
@@ -49,26 +32,6 @@ const ALL_TECHNOLOGIES = [...new Set(PROJECTS_DATA.flatMap((p) => p.technologies
 /* Composants                                                          */
 /* ------------------------------------------------------------------ */
 
-// Visuel d'en-tête d'une carte : dégradé de la catégorie, motif et grande icône du projet
-function ProjectCover({ project, large = false }) {
-  const style = CATEGORY_STYLE[project.category];
-  const Icon = project.icon;
-  return (
-    <div className={`relative overflow-hidden bg-gradient-to-br ${style.gradient} ${large ? 'h-56' : 'h-44'}`}>
-      <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" aria-hidden="true" />
-      <Icon
-        className={`absolute text-white/20 transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6 ${large ? '-right-6 -bottom-8 w-56 h-56' : '-right-4 -bottom-6 w-40 h-40'}`}
-        aria-hidden="true"
-      />
-      <div className="absolute top-5 left-5 w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm text-white flex items-center justify-center">
-        <Icon size={28} />
-      </div>
-      <span className="absolute top-5 right-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-semibold">
-        <style.icon size={14} /> {style.label}
-      </span>
-    </div>
-  );
-}
 
 function ProjectModal({ project, onClose }) {
   useEffect(() => {

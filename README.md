@@ -71,7 +71,7 @@ yarn dev
 ```
 👉 Le projet sera accessible sur : http://localhost:5173
 
-👉 Le site web est disponible ici : [@dtech-africa](https://dtech-africa.alwaysdata.net)
+👉 Mise en ligne : voir la section déploiement (l'adresse du site se règle avec `VITE_SITE_URL` dans `.env`).
 
 ### 🎨 Personnalisation
 
