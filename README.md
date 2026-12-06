@@ -115,5 +115,5 @@ Après la mise en ligne :
 
 ## Licence
 
-Ce projet est protégé sous licence MIT.
-Vous pouvez l'utiliser, le modifier et le distribuer en faisant une demande d'accès.
+© DTech-Africa. Tous droits réservés.
+Code source propriétaire et confidentiel : toute copie, modification ou diffusion sans l'autorisation écrite de DTech-Africa est interdite.
