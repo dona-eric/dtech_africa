@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://dtech-africa.alwaysdata.net/sitemap.xml
