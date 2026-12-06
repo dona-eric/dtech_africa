@@ -1,2 +1,7 @@
 node_modules/
 dist/
+
+# Variables d environnement (ne jamais commiter les vraies valeurs)
+.env
+.env.*
+!.env.example

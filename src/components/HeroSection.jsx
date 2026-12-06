@@ -30,7 +30,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <Link
-            to="/contact"
+            to="/contact?sujet=projet"
             className="inline-block px-8 py-4 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition transform hover:scale-105"
           >
             Commencez un projet avec nous

@@ -1,0 +1,30 @@
+# Configuration Apache (hébergement alwaysdata)
+# Toutes les routes du site (/services, /contact, ...) renvoient index.html,
+# React Router se charge ensuite d'afficher la bonne page.
+
+Options -MultiViews
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml text/xml application/manifest+json
+</IfModule>
+
+# Cache : les fichiers de /assets ont un nom unique à chaque build -> cache long.
+# index.html ne doit jamais être mis en cache, sinon les visiteurs ne voient pas les mises à jour.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|jpe?g|png|webp|svg|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(index\.html|site\.webmanifest|sitemap\.xml|robots\.txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

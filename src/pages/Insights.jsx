@@ -1,59 +1,40 @@
 // pages/Insights.jsx
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Mail } from "lucide-react";
-// import { api } from "../api/api"; // Laissez-le désactivé pour l'instant
+import { Clock } from "lucide-react";
+import NewsletterForm from "../components/NewsletterForm";
 
+import usePageMeta from '../hooks/usePageMeta';
 const mockPosts = [
   {
     id: 1,
     title: "Comment l'IA peut transformer les PME en Afrique",
     excerpt: "Découvrez les bases de l’intelligence artificielle et ses applications concrètes pour stimuler la croissance des petites et moyennes entreprises sur le continent.",
-    image: "https://source.unsplash.com/600x400/?africa,ai,business",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&auto=format&fit=crop&q=80",
     created_at: "2025-09-01",
   },
   {
     id: 2,
     title: "Le rôle de la Data Science dans le développement urbain",
     excerpt: "Un guide pratique sur la manière dont la science des données peut être utilisée pour optimiser les services publics et la planification des villes intelligentes en Afrique.",
-    image: "https://source.unsplash.com/600x400/?data,city,smart",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
     created_at: "2025-08-20",
   },
   {
     id: 3,
     title: "Les 5 compétences essentielles pour le développeur africain de 2026",
     excerpt: "Un aperçu des compétences techniques et interpersonnelles clés à maîtriser pour exceller dans l'industrie technologique en pleine expansion.",
-    image: "https://source.unsplash.com/600x400/?developer,future",
+    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&auto=format&fit=crop&q=80",
     created_at: "2025-08-10",
   },
 ];
 
 export default function Insights() {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  usePageMeta({ title: 'Insights & Ressources', description: "Analyses, conseils et ressources de DTech-Africa sur l'IA, la data et le numérique en Afrique.", path: '/insights' });
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      // Simulation d'attente API
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      // ➡️ Quand l'API sera prête, tu pourras réactiver :
-      /*
-      try {
-        const data = await api.getArticles();
-        setPosts(data);
-      } catch (err) {
-        setError("Impossible de charger les articles.");
-      } finally {
-        setLoading(false);
-      }
-      */
-      setPosts(mockPosts);
-      setLoading(false);
-    };
-    fetchPosts();
-  }, []);
+  // TODO : remplacer par les articles venant de l'API quand le backend sera prêt
+  const posts = mockPosts;
 
   const cardVariants = {
     hidden: { opacity: 0, y: 50 },
@@ -72,27 +53,13 @@ export default function Insights() {
       <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-lg mx-auto">
         Recevez nos dernières analyses, actualités et invitations aux événements.
       </p>
-      <form className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <div className="relative w-full sm:w-auto flex-1">
-          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
-          <input
-            type="email"
-            placeholder="Votre adresse email"
-            className="w-full pl-12 pr-4 py-3 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none transition-colors"
-          />
-        </div>
-        <button
-          type="submit"
-          className="w-full sm:w-auto px-8 py-3 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors"
-        >
-          S'abonner
-        </button>
-      </form>
+      <NewsletterForm
+        className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto"
+        inputClassName="w-full sm:flex-1 px-5 py-3 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-colors"
+        buttonClassName="w-full sm:w-auto px-8 py-3 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors"
+      />
     </div>
   );
-
-  if (loading) return <div className="text-center py-20 text-lg">Chargement...</div>;
-  if (error) return <div className="text-red-500 text-center py-20 text-lg">{error}</div>;
 
   return (
     <div className="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-white py-16 lg:py-24">
@@ -122,6 +89,7 @@ export default function Insights() {
                 <img
                   src={post.image}
                   alt={post.title}
+                  loading="lazy"
                   className="rounded-xl mb-6 w-full h-48 object-cover"
                 />
               )}
@@ -137,12 +105,9 @@ export default function Insights() {
                 <span className="text-xs text-gray-500 dark:text-gray-500">
                   {new Date(post.created_at).toLocaleDateString("fr-FR", { year: 'numeric', month: 'long', day: 'numeric' })}
                 </span>
-                <a
-                  href={`/insights/${post.id}`}
-                  className="inline-flex items-center gap-2 text-sm text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
-                >
-                  Lire la suite <ArrowRight size={16} />
-                </a>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                  <Clock size={14} /> Article à venir
+                </span>
               </div>
             </motion.article>
           ))}

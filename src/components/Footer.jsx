@@ -2,7 +2,12 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Linkedin, Twitter, Mail, Facebook, MapPin, Phone, Clock } from 'lucide-react';
+import { Linkedin, Mail, Facebook, MapPin, Phone, Clock } from 'lucide-react';
+import NewsletterForm from './NewsletterForm';
+
+const CONTACT_EMAIL = import.meta.env.VITE_MAIL_TO;
+const CONTACT_PHONE = import.meta.env.VITE_PHONE_NUMBER || '';
+const CONTACT_ADDRESS = import.meta.env.VITE_ADRESS || 'Abomey-Calavi, Atlantique, Bénin';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -27,10 +32,7 @@ export default function Footer() {
               <a href="https://www.linkedin.com/company/dtech-africa" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-indigo-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="LinkedIn">
                 <Linkedin size={20} className="text-gray-300" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-sky-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Twitter">
-                <Twitter size={20} className="text-gray-300" />
-              </a>
-              <a href="mailto:dtech.afrik@gmail.com" className="p-2 rounded-full bg-gray-800 hover:bg-red-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Email">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="p-2 rounded-full bg-gray-800 hover:bg-red-500 transition-all duration-300 transform hover:-translate-y-1" aria-label="Email">
                 <Mail size={20} className="text-gray-300" />
               </a>
               <a href="https://www.facebook.com/dtech.afrik" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-gray-800 hover:bg-blue-600 transition-all duration-300 transform hover:-translate-y-1" aria-label="Facebook">
@@ -62,9 +64,15 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors group">
+                <Link to="/insights" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors group">
                   <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Blog
+                  Insights & Ressources
+                </Link>
+              </li>
+              <li>
+                <Link to="/partenaires" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors group">
+                  <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Devenir partenaire
                 </Link>
               </li>
               <li>
@@ -82,18 +90,18 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start">
                 <MapPin className="w-5 h-5 text-indigo-400 mt-0.5 mr-3 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">Atlantique, Abomey-Calavi, Bénin</span>
+                <span className="text-gray-400 text-sm">{CONTACT_ADDRESS}</span>
               </li>
               <li className="flex items-center">
-                <a href="mailto:dtech.afrik@gmail.com" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors break-all">
                   <Mail className="w-5 h-5 text-indigo-400 mr-3 flex-shrink-0" />
-                  contact@dtech-africa.com
+                  {CONTACT_EMAIL}
                 </a>
               </li>
               <li className="flex items-center">
-                <a href="tel:+22941730240" className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
+                <a href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`} className="flex items-center text-gray-400 hover:text-indigo-400 transition-colors">
                   <Phone className="w-5 h-5 text-indigo-400 mr-3 flex-shrink-0" />
-                  +229 01 41 73 02 40
+                  {CONTACT_PHONE}
                 </a>
               </li>
               <li className="flex items-start">
@@ -109,22 +117,11 @@ export default function Footer() {
             <p className="text-gray-400 text-sm mb-4">
               Abonnez-vous à notre newsletter pour recevoir les dernières actualités et offres spéciales.
             </p>
-            <form className="space-y-3">
-              <div>
-                <input
-                  type="email"
-                  placeholder="Votre adresse email"
-                  className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm text-white placeholder-gray-500 transition-all"
-                  required
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-900"
-              >
-                S'inscrire
-              </button>
-            </form>
+            <NewsletterForm
+              className="space-y-3"
+              inputClassName="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm text-white placeholder-gray-500 transition-all"
+              buttonClassName="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 focus:ring-offset-gray-900"
+            />
           </div>
         </div>
 
@@ -134,17 +131,9 @@ export default function Footer() {
             <p className="text-gray-500 text-sm text-center md:text-left mb-4 md:mb-0">
               © {currentYear} DTech-Africa. Tous droits réservés.
             </p>
-            <div className="flex space-x-6">
-              <Link to="/mentions-legales" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">
-                Mentions légales
-              </Link>
-              <Link to="/confidentialite" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">
-                Politique de confidentialité
-              </Link>
-              <Link to="/cookies" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">
-                Cookies
-              </Link>
-            </div>
+            <p className="text-gray-500 text-sm">
+              Conçu et développé par l'équipe DTech-Africa
+            </p>
           </div>
         </div>
       </div>

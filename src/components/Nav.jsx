@@ -3,28 +3,50 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Sun, Moon, Menu, X } from 'lucide-react';
-import logo from "../assets/logo-final.jpeg"; // Utiliser un logo SVG pour la qualité
+// Logo recadré (sans marges blanches), servi depuis public/
+const logo = "/favicon-192.png";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(false);
+  // L'état initial est lu depuis <html>, où le script de index.html a déjà appliqué le thème
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
   const location = useLocation();
 
   useEffect(() => {
-    // Fermer le menu mobile lorsque la route change
+    // Fermer le menu mobile lorsque la route change, puis remonter en haut de page,
+    // ou descendre jusqu'à l'ancre demandée (ex. /partenaires#candidature).
     setOpen(false);
-  }, [location]);
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Les pages sont chargées à la demande : on attend que l'élément visé existe (2 s maximum)
+    let tries = 0;
+    const id = setInterval(() => {
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target || ++tries > 20) {
+        clearInterval(id);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+    return () => clearInterval(id);
+  }, [location.pathname, location.hash]);
 
   const toggleDark = () => {
-    setDark(!dark);
-    if (!dark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {
+      // stockage indisponible (navigation privée) : le choix ne sera pas mémorisé
     }
   };
 
+  const isActive = (path) => location.pathname === path;
+
   const navLinks = [
+    { name: 'Accueil', path: '/' },
     { name: 'Services', path: '/services' },
     { name: 'A propos', path: '/about' },
     { name: 'Formations', path: '/formations' },
@@ -34,22 +56,39 @@ export default function Nav() {
 
   return (
     <nav className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 fixed w-full z-50 transition-colors duration-300">
-      <div className="container mx-auto flex items-center justify-between p-4">
+      <div className="container mx-auto flex items-center justify-between px-4 py-3">
         {/* Logo de l'entreprise */}
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logo}
             alt="Dtech Africa"
-            className="w-20 h-25 object-contain rounded-full"
+            className="w-12 h-12 object-contain"
           />
           <span className="font-bold text-xl text-indigo-600 dark:text-indigo-400">
             DTech-Africa
           </span>
         </Link>
 
+        {/* Menu de bureau */}
+        <div className="hidden lg:flex lg:items-center lg:gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              to={link.path}
+              aria-current={isActive(link.path) ? 'page' : undefined}
+              className={`font-medium transition-colors duration-200 ${
+                isActive(link.path)
+                  ? 'text-indigo-600 dark:text-indigo-400'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+              }`}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </div>
         {/* Boutons d'action (mode sombre + menu mobile) */}
         <div className="flex items-center gap-4">
-          <button onClick={toggleDark} aria-label="Toggle Dark Mode" className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition">
+          <button onClick={toggleDark} aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition">
             {dark ? (
               <Sun size={20} className="text-yellow-400" />
             ) : (
@@ -57,7 +96,7 @@ export default function Nav() {
             )}
           </button>
           
-          <button className="lg:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition" onClick={() => setOpen(!open)} aria-label="menu">
+          <button className="lg:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition" onClick={() => setOpen(!open)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>
             {open ? (
               <X size={24} className="text-gray-700 dark:text-white" />
             ) : (
@@ -66,22 +105,6 @@ export default function Nav() {
           </button>
         </div>
 
-        {/* Menu de bureau */}
-        <div className="hidden lg:flex lg:items-center lg:gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={`font-medium transition-colors duration-200 ${
-                link.cta
-                  ? 'px-6 py-2 bg-indigo-600 text-white rounded-full shadow-lg hover:bg-indigo-700'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400'
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
       </div>
       
       {/* Menu mobile (slide-in) */}
@@ -91,7 +114,10 @@ export default function Nav() {
             <Link
               key={link.name}
               to={link.path}
-              className="font-semibold text-lg text-gray-700 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
+              aria-current={isActive(link.path) ? 'page' : undefined}
+              className={`font-semibold text-lg hover:text-indigo-600 dark:hover:text-indigo-400 ${
+                isActive(link.path) ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-700 dark:text-white'
+              }`}
               onClick={() => setOpen(false)}
             >
               {link.name}

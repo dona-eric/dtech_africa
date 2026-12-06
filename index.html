@@ -1,15 +1,76 @@
 <!doctype html>
-<html>
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dtech-Africa - Innovation, Créativité, Solutions Numériques</title>
-  <link rel="icon" href="/src/assets/logo-final.jpeg" />
-  <meta name="description" content="Dtech-Africa - Spécialiste en innovation, créativité, et développement de solutions numériques." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>DTech-Africa - Solutions numériques, Data &amp; IA, Formations</title>
+    <meta name="description" content="DTech-Africa conçoit des solutions numériques sur mesure (web, mobile, data & IA, cloud) et forme les talents tech au Bénin et en Afrique." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d47a1" />
+    <link rel="canonical" href="https://dtech-africa.alwaysdata.net/" />
+
+    <!-- Icônes -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Aperçus de partage (WhatsApp, LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DTech-Africa" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="DTech-Africa - Solutions numériques, Data & IA, Formations" />
+    <meta property="og:description" content="Solutions numériques sur mesure (web, mobile, data & IA, cloud) et formations tech au Bénin et en Afrique." />
+    <meta property="og:url" content="https://dtech-africa.alwaysdata.net/" />
+    <meta property="og:image" content="https://dtech-africa.alwaysdata.net/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo DTech-Africa" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DTech-Africa - Solutions numériques, Data & IA, Formations" />
+    <meta name="twitter:description" content="Solutions numériques sur mesure (web, mobile, data & IA, cloud) et formations tech au Bénin et en Afrique." />
+    <meta name="twitter:image" content="https://dtech-africa.alwaysdata.net/og-image.jpg" />
+
+    <!-- Données structurées pour Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "DTech-Africa",
+        "url": "https://dtech-africa.alwaysdata.net/",
+        "logo": "https://dtech-africa.alwaysdata.net/favicon-512.png",
+        "description": "Solutions numériques sur mesure (web, mobile, data & IA, cloud) et formations tech au Bénin et en Afrique.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Abomey-Calavi",
+          "addressRegion": "Atlantique",
+          "addressCountry": "BJ"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/dtech-africa",
+          "https://www.facebook.com/dtech.afrik"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script>
+      // Applique le thème avant l'affichage pour éviter un flash clair/sombre
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <noscript>Activez JavaScript pour afficher le site DTech-Africa.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

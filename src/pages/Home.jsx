@@ -1,5 +1,6 @@
 // pages/Home.jsx
 
+import { Link } from "react-router-dom";
 import React from 'react';
 import { motion } from 'framer-motion';
 
@@ -11,7 +12,10 @@ import ProjectsShowcase from '../components/PortfolioShowcase';
 import Testimonials from '../components/Testimonials';
 import CtaSection from '../components/CtaSection';
 
+import usePageMeta from '../hooks/usePageMeta';
 export default function Home() {
+  usePageMeta({ path: '/' });
+
   return (
     <main className="scroll-smooth bg-white dark:bg-slate-900">
       {/* 1. Section Héros */}
@@ -132,15 +136,15 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mt-16"
           >
-            <a 
-              href="/contact"
+            <Link 
+              to="/partenaires"
               className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white font-medium rounded-lg hover:shadow-lg hover:shadow-indigo-500/20 transition-all duration-300 transform hover:-translate-y-0.5"
             >
               Devenir partenaire
               <svg className="w-4 h-4 ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
-            </a>
+            </Link>
           </motion.div>
         </div>
       </motion.section>

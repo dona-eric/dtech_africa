@@ -2,6 +2,7 @@
 
 import { BookOpenText, Handshake, Lightbulb, SquareKanban, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import React from "react";
 
 const principles = [
@@ -77,13 +78,13 @@ export default function AboutSection() {
 
         {/* Lien vers la page complète À Propos */}
         <div className="mt-14 text-center">
-          <a
-            href="/about"
+          <Link
+            to="/about"
             className="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-700 dark:hover:text-indigo-300 transition-all text-base group"
           >
             <span>Découvrir toute notre histoire et notre équipe</span>
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

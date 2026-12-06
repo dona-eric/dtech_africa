@@ -13,8 +13,10 @@ const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const Formations = lazy(() => import('./pages/Formations'));
 const Projects = lazy(() => import('./pages/Projects'));
-const Insights = lazy(() => import('./pages/Insights')); // Nouvelle page
+const Insights = lazy(() => import('./pages/Insights'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Partners = lazy(() => import('./pages/Partners'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Le composant principal de l'application Dtech Africa
 export default function App() {
@@ -37,9 +39,10 @@ export default function App() {
               <Route path="/services" element={<Services />} />
               <Route path="/formations" element={<Formations />} />
               <Route path="/projects" element={<Projects />} />
-              <Route path="/insights" element={<Insights />} /> {/* Route pour la nouvelle page */}
+              <Route path="/insights" element={<Insights />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="*" element={<Home/>} />
+              <Route path="/partenaires" element={<Partners />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

@@ -2,37 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Inter, ui-free-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #f8fafc; /* clair premium */
-  color: #4c1d95; /* texte slate-900 */
+@layer base {
+  body {
+    margin: 0;
+    @apply bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-50;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  }
 }
 
-/* Layout helpers */
+/* Largeur maximale du contenu sur tout le site */
 .container { max-width: 1100px; }
-
-@layer components {
-  .btn-primary {
-    @apply bg-brand text-white px-4 py-2 rounded-md shadow hover:bg-brand-dark transition;
-  }
-  .btn-ghost {
-    @apply border border-brand text-brand px-4 py-2 rounded-md hover:bg-brand-light hover:text-white transition;
-  }
-}
-
-/* Header logo */
-.site-logo { max-height: 44px; }
-
-/* Titres */
-h1,h2,h3 { 
-  color: #4c1d95; /* brand foncé */
-  font-weight: 300;
-}
-
-/* Code blocks */
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-}
