@@ -1,101 +1,119 @@
-# 🚀 DTech-Africa Frontend
+# DTech-Africa — site vitrine
 
-Ce projet représente le **frontend** de la plateforme **DTech-Africa**, une startup digitale dédiée à la formation, l’accompagnement et la création de solutions numériques innovantes.  
-Le site est construit avec **React.js**, stylisé avec **Tailwind CSS**, et enrichi par des composants animés et dynamiques pour offrir une expérience utilisateur moderne.
+Site de **DTech-Africa** : solutions numériques sur mesure (web, mobile, data & IA, cybersécurité, cloud), formations tech et partenariats, au Bénin et en Afrique.
 
----
-
-## 📌 Fonctionnalités principales
-
-- 🌐 **Landing Page Moderne** : design responsive et interactif  
-- 🎨 **UI/UX avec Tailwind CSS** : dégradés, couleurs et animations fluides  
-- 🔄 **Animations dynamiques** : utilisation de librairies comme `framer-motion` et `react-type-animation`  
-- 👥 **Section Équipe** : présentation des membres avec images et liens sociaux  
-- 💡 **Section Services / À propos** : cartes interactives avec icônes (`lucide-react`)  
-- 📱 **Responsive Design** : adapté aux mobiles, tablettes et ordinateurs  
-- 🔗 **Préparé pour l’intégration avec backend (API Django DRF)**  
+Site statique (React + Vite) : pas de serveur applicatif, les formulaires passent par EmailJS.
 
 ---
 
-## 🛠️ Technologies utilisées
+## Technologies
 
-- ⚛️ **React.js** (framework JavaScript principal)  
-- 🎨 **Tailwind CSS** (stylisation moderne et responsive)  
-- 🎭 **Framer Motion** (animations fluides)  
-- ⌨️ **React Type Animation** (texte animé)  
-- 🖼️ **Lucide React** (icônes modernes et personnalisables)  
-- 📦 **Vite** (bundler rapide et léger)  
-
----
-
-## 📂 Structure du projet
-````bash
-frontend
-│── public/ # Fichiers statiques (logos, images, favicon, etc.)
-│── src/
-│ ├── assets/ # Images, icônes et ressources locales
-│ ├── components/ # Composants réutilisables (Navbar, Footer, Cards, etc.)
-│ ├── pages/ # Pages principales (Accueil, Services, À propos, Contact, Blog, Projets)
-│ ├── App.js # Point d'entrée principal de l'application
-│ ├── index.js # Bootstrap React
-│── package.json # Dépendances et scripts
-│── tailwind.config.js # Config Tailwind
-│── postcss.config.js # Config PostCSS
-│── vite.config.js # Config Vite
-│── README.md # Documentation
-````
-
+- **React 18** + **React Router 7** (routes chargées à la demande)
+- **Vite 5** (build) et **Tailwind CSS 3** (styles, thème clair/sombre)
+- **Framer Motion** (animations, respect du réglage « réduire les animations »)
+- **lucide-react** (icônes)
+- **EmailJS** (envoi des formulaires) et **Google reCAPTCHA v2** (anti-spam)
 
 ---
 
-## ⚙️ Installation et utilisation
+## Pages
 
-### 1️⃣ Cloner le projet
-```bash
-git clone https://github.com/ton-compte/dtech-frontend.git
-cd dtech-frontend
+| Route | Page | Fichier |
+|---|---|---|
+| `/` | Accueil | `src/pages/Home.jsx` |
+| `/services` | Services | `src/pages/Services.jsx` |
+| `/formations` | Catalogue et inscription | `src/pages/Formations.jsx` |
+| `/projects` | Réalisations | `src/pages/Projects.jsx` |
+| `/about` | À propos, équipe | `src/pages/About.jsx` |
+| `/partenaires` | Devenir partenaire | `src/pages/Partners.jsx` |
+| `/insights` | Articles, newsletter | `src/pages/Insights.jsx` |
+| `/contact` | Contact (`?sujet=projet`, `formation`… présélectionne le sujet) | `src/pages/Contact.jsx` |
+| autre | Page 404 | `src/pages/NotFound.jsx` |
+
+---
+
+## Structure
+
+```
+public/                 favicons, og-image.jpg, site.webmanifest, .htaccess (Apache)
+src/
+  App.jsx               routes
+  pages/                une page par route
+  components/           Nav, Footer, NewsletterForm, ProjectCover
+  components/ui/        animations partagées (fadeUp, SectionHeader, CountUp, TiltCard…)
+  data/                 contenu partagé : services.js, projects.js, formations.js
+  config/site.js        nom du site, description par défaut, adresse du site
+  hooks/usePageMeta.js  titre et balises SEO de chaque page
+  SERVICES/             mail-service.js (envoi via EmailJS)
+  assets/               photos de l'équipe
+nginx.conf              configuration pour un serveur Nginx
+vite.config.js          build + génération de robots.txt / sitemap.xml
 ```
 
-### 2 Installer les dépendances
+---
+
+## Installation
+
 ```bash
+git clone git@github.com:dona-eric/dtech_africa.git
+cd dtech_africa
 npm install
-# ou
-yarn install
+cp .env.example .env     # puis remplir les valeurs
+npm run dev              # http://localhost:5173
 ```
 
-### 3 Lancer le serveur
+### Variables d'environnement (`.env`)
+
+Le détail est dans `.env.example`. Toutes les variables `VITE_*` finissent dans le code envoyé au navigateur : n'y mettez jamais de secret.
+
+| Variable | Rôle |
+|---|---|
+| `VITE_SITE_URL` | Adresse publique du site, sans `/` final (ex. `https://www.dtech-africa.com`). Indispensable en production : URL canonique, aperçus de partage, `sitemap.xml`. |
+| `VITE_PUBLIC_KEY`, `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID` | EmailJS |
+| `VITE_RECAPTCHA_SITE_KEY` | Clé de site reCAPTCHA v2 |
+| `VITE_MAIL_TO`, `VITE_MAIL_FROM_NAME`, `VITE_PHONE_NUMBER`, `VITE_ADRESS` | Coordonnées affichées (Contact, footer, lien WhatsApp) |
+
+---
+
+## Modifier le contenu
+
+- **Services, projets, formations** : fichiers de `src/data/`. Une modification apparaît partout (accueil et page dédiée).
+- **Équipe, chiffres clés** : tableaux en haut de `src/pages/About.jsx`. Photos dans `src/assets/` (600 px de large minimum).
+- **Coordonnées** : fichier `.env`.
+- **Couleurs** : classes Tailwind dans les composants ; config dans `tailwind.config.cjs`.
+- **Nouvelle page** : l'ajouter dans `src/App.jsx`, appeler `usePageMeta` dans la page, et l'ajouter à `SITEMAP_PAGES` dans `vite.config.js`.
+
+---
+
+## Mise en ligne
+
 ```bash
-npm run dev
-# ou
-yarn dev
-```
-👉 Le projet sera accessible sur : http://localhost:5173
-
-👉 Mise en ligne : voir la section déploiement (l'adresse du site se règle avec `VITE_SITE_URL` dans `.env`).
-
-### 🎨 Personnalisation
-
-```bash
-    Modifier les couleurs dans tailwind.config.js pour adapter la charte graphique
-
-    Ajouter vos images dans public/assets/ pour qu’elles soient accessibles dans vos composants
-
-    Pour changer les titres animés, éditer la section utilisant react-type-animation dans HeroSection
-
-    Pour ajouter un membre d’équipe :
-
-    Mettre l’image dans public/assets/
-
-    Ajouter ses infos dans le tableau members du composant Team.js
+npm run build    # produit le dossier dist/
 ```
 
-### 👨‍💻 Contributeurs
+Le build génère `robots.txt` et, si `VITE_SITE_URL` est rempli, `sitemap.xml` et les balises SEO. Sans cette variable, un avertissement s'affiche.
 
-***Eric KOULODJI***: Data Scientist & Ingénieur Machine Learning
+Déposer le contenu de `dist/` chez l'hébergeur :
 
-***Raymond A. ODOUNHITAN***: Développeur Web Full-Stack & DevSecOps
+- **Apache** (hébergement mutualisé) : `public/.htaccess` est copié dans `dist/` ; il redirige toutes les routes vers `index.html` et règle le cache.
+- **Nginx** : voir `nginx.conf` (adapter le chemin `root`).
+- **Vercel / Netlify** : commande `npm run build`, dossier `dist`, et ajouter une règle de réécriture de toutes les routes vers `/index.html`.
 
-📜 Licence
+Après la mise en ligne :
+
+1. EmailJS : n'autoriser que le domaine du site.
+2. reCAPTCHA : ajouter le domaine dans la console Google.
+3. Tester l'envoi des formulaires (contact, inscription formation, partenariat, newsletter).
+4. Google Search Console : déclarer le site et envoyer `https://<domaine>/sitemap.xml`.
+
+---
+
+## Équipe
+
+- **Eric KOULODJI** : Data Scientist & Ingénieur Machine Learning
+- **Raymond A. ODOUNHITAN** : Développeur Web Full-Stack & DevSecOps
+
+## Licence
 
 Ce projet est protégé sous licence MIT.
-Vous pouvez l’utiliser, le modifier et le distribuer en faisant une demande d'accès .
+Vous pouvez l'utiliser, le modifier et le distribuer en faisant une demande d'accès.
