@@ -1,10 +1,12 @@
-// src/components/Nav.jsx
+// components/Nav.jsx
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 // Logo recadré (sans marges blanches), servi depuis public/
-const logo = "/favicon-192.png";
+// Logo de la charte graphique : version bleue sur fond clair, version blanche sur fond sombre
+const logoBlue = "/logo-blue.png";
+const logoWhite = "/logo-white.png";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -58,13 +60,10 @@ export default function Nav() {
     <nav className="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 fixed w-full z-50 transition-colors duration-300">
       <div className="container mx-auto flex items-center justify-between px-4 py-3">
         {/* Logo de l'entreprise */}
-        <Link to="/" className="flex items-center gap-3">
-          <img
-            src={logo}
-            alt="Dtech Africa"
-            className="w-12 h-12 object-contain"
-          />
-          <span className="font-bold text-xl text-indigo-600 dark:text-indigo-400">
+        <Link to="/" className="flex items-center gap-3" aria-label="DTech-Africa, accueil">
+          <img src={logoBlue} alt="" width="57" height="48" className="h-12 w-auto dark:hidden" />
+          <img src={logoWhite} alt="" width="57" height="48" className="h-12 w-auto hidden dark:block" />
+          <span className="font-display font-bold text-xl leading-none text-brand-600 dark:text-white">
             DTech-Africa
           </span>
         </Link>
@@ -78,8 +77,8 @@ export default function Nav() {
               aria-current={isActive(link.path) ? 'page' : undefined}
               className={`font-medium transition-colors duration-200 ${
                 isActive(link.path)
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400'
+                  ? 'text-brand-600 dark:text-brand-400'
+                  : 'text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400'
               }`}
             >
               {link.name}
@@ -90,7 +89,7 @@ export default function Nav() {
         <div className="flex items-center gap-4">
           <button onClick={toggleDark} aria-label={dark ? 'Activer le mode clair' : 'Activer le mode sombre'} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition">
             {dark ? (
-              <Sun size={20} className="text-yellow-400" />
+              <Sun size={20} className="text-white" />
             ) : (
               <Moon size={20} className="text-gray-700" />
             )}
@@ -115,8 +114,8 @@ export default function Nav() {
               key={link.name}
               to={link.path}
               aria-current={isActive(link.path) ? 'page' : undefined}
-              className={`font-semibold text-lg hover:text-indigo-600 dark:hover:text-indigo-400 ${
-                isActive(link.path) ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-700 dark:text-white'
+              className={`font-semibold text-lg hover:text-brand-600 dark:hover:text-brand-400 ${
+                isActive(link.path) ? 'text-brand-600 dark:text-brand-400' : 'text-gray-700 dark:text-white'
               }`}
               onClick={() => setOpen(false)}
             >

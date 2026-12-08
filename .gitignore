@@ -5,3 +5,7 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Documents internes (charte graphique, etc.) : non publiés avec le code
+docs/*.pdf
+docs/photos-equipe/

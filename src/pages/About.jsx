@@ -1,35 +1,17 @@
 // pages/About.jsx
-// Page « À propos » : récit au fil du défilement (en-tête animé, chiffres, mission, technologies,
+// Page « À propos » : récit au fil du défilement (en-tête animé, chiffres, mission,
 // expertise interactive, méthode, valeurs, équipe). Les animations continues sont désactivées
 // si le visiteur a demandé à réduire les animations dans son système.
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useInView, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import {
-  Rocket,
-  Lightbulb,
-  Star,
-  BookOpen,
-  Briefcase,
-  Code,
-  Handshake,
-  BrainCircuit,
-  Smartphone,
-  Cloud,
-  Linkedin,
-  ArrowRight,
-  Target,
-  Eye,
-  Ear,
-  PenTool,
-  Sparkles,
-  GraduationCap,
-  Check,
-} from 'lucide-react';
+import { Linkedin, ArrowRight } from 'lucide-react';
 import eric from '../assets/team-eric.jpg';
-import raymond from '../assets/raymn.jpeg';
+import raymond from '../assets/team-raymond.webp';
 import touss from '../assets/touss.jpeg';
+import aziz from '../assets/team-aziz.webp';
+import moniquese from '../assets/team-moniquese.webp';
 import usePageMeta from '../hooks/usePageMeta';
 import { fadeUp, SectionHeader, CountUp, TiltCard, AnimatedBlobs } from '../components/ui/motion';
 
@@ -48,45 +30,56 @@ const STATS_DATA = [
   { label: "Pays d'impact en Afrique", value: 4, suffix: '+' },
 ];
 
-// Technologies affichées dans le bandeau défilant
-const TECHNOLOGIES = [
-  'Python', 'TensorFlow', 'Scikit-learn', 'Pandas', 'SQL', 'Power BI',
-  'React', 'Node.js', 'FastAPI', 'MongoDB', 'React Native', 'Cloud & DevOps',
-];
-
 const TEAM_DATA = [
   {
     id: 1,
     name: 'Dona Eric KOULODJI',
-    title: 'Founder & Data Scientist Lead',
+    title: 'CEO & Founder',
     bio: "Data Scientist et Engineer Machine Learning, Dona est le cerveau derrière nos solutions de données, spécialisé dans l'IA et le machine learning. Il est dévoué à transformer les données en valeur business concrète.",
     image: eric,
     skills: ['Data Science', 'Machine Learning', 'Python', 'IA'],
-    icon: Rocket,
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-brand-500 to-brand-800',
     link: 'https://www.linkedin.com/in/dona-erick',
   },
   {
     id: 2,
     name: 'Raymond ODOUNHITAN',
-    title: 'Co-fondateur & CTO, DevOps',
-    bio: "Avec une expertise en développement full-stack et en architecture cloud, il assure que nos solutions sont robustes, sécurisées et évolutives. Il est le garant de l'excellence technique de Dtech Africa.",
+    title: 'CEO & CTO',
+    bio: "Avec une expertise en développement full-stack et en architecture cloud, il assure que nos solutions sont robustes, sécurisées et évolutives. Il est le garant de l'excellence technique de DTech-Africa.",
     image: raymond,
     skills: ['Développement Web', 'Architecture Cloud', 'Sécurité'],
-    icon: Code,
-    color: 'from-green-500 to-emerald-500',
+    color: 'from-brand-600 to-brand-800',
     link: 'https://www.linkedin.com/in/adéniran',
+  },
+  {
+    id: 4,
+    name: 'Aziz TEHOUNDE',
+    title: 'Co-Founder & Chimiste',
+    bio: "Chimiste de formation et co-fondateur de DTech-Africa, Aziz est responsable des partenariats et des relations externes. Il apporte à l'équipe la rigueur de la démarche scientifique.",
+    image: aziz,
+    skills: ['Partenariats', 'Relations externes', 'Chimie'],
+    color: 'from-brand-600 to-slate-950',
+    link: 'https://www.linkedin.com/in/aziz-tehounde',
   },
   {
     id: 3,
     name: 'Toussaint TOVITCHEDE',
-    title: 'Co-Founder & Data Analyst',
+    title: 'Statisticien & Data Analyst',
     bio: 'Spécialiste en analyse de données orienté business intelligence, Toussaint transforme les idées en solutions fonctionnelles et performantes. Son expertise garantit que nos produits sont livrés à temps et dépassent les attentes.',
     image: touss,
     skills: ['Business Analyst', 'Statistics', 'Data Analysis', 'Data Visualization'],
-    icon: Briefcase,
-    color: 'from-purple-500 to-pink-500',
+    color: 'from-brand-700 to-brand-900',
     link: 'https://www.linkedin.com/in/toussaint-tovitchede',
+  },
+  {
+    id: 5,
+    name: 'Moniquèse AVOCEVOU',
+    title: 'Marketing digital & Directrice de la communication',
+    bio: "Au sein du pôle commercial, Moniquèse pilote le marketing digital et la communication de DTech-Africa. Elle anime nos communautés en ligne et fait connaître nos solutions et nos formations.",
+    image: moniquese,
+    skills: ['Marketing digital', 'Communication', 'Community management'],
+    color: 'from-brand-500 to-brand-700',
+    link: 'https://www.linkedin.com/in/merveille-avocevou',
   },
 ];
 
@@ -94,20 +87,17 @@ const VALUES_DATA = [
   {
     title: 'Innovation',
     description: 'Nous sommes des pionniers, constamment à la recherche de nouvelles solutions pour créer un impact durable et résoudre des défis complexes.',
-    icon: Lightbulb,
-    gradient: 'from-amber-400 to-orange-500',
+    gradient: 'from-slate-700 to-slate-950',
   },
   {
     title: 'Excellence',
     description: "Nous nous engageons à livrer des solutions d'une qualité irréprochable, avec une attention méticuleuse aux détails et une éthique de travail rigoureuse.",
-    icon: Star,
-    gradient: 'from-indigo-500 to-blue-500',
+    gradient: 'from-brand-500 to-brand-700',
   },
   {
     title: 'Partenariat',
     description: "Nous sommes des partenaires fiables et transparents. Notre objectif est de construire des relations de confiance et d'agir avec intégrité à chaque étape.",
-    icon: Handshake,
-    gradient: 'from-emerald-500 to-teal-500',
+    gradient: 'from-brand-600 to-slate-950',
   },
 ];
 
@@ -116,38 +106,34 @@ const EXPERTISE_DATA = [
     title: 'Science des Données & IA',
     description: "Nous transformons les données brutes en informations stratégiques et en solutions d'IA pour optimiser vos opérations et stimuler l'innovation.",
     points: ['Modèles prédictifs & Machine Learning', 'Tableaux de bord décisionnels', 'Assistants et chatbots IA'],
-    icon: BrainCircuit,
-    gradient: 'from-indigo-500 to-blue-600',
+    gradient: 'from-brand-500 to-brand-600',
   },
   {
     title: 'Développement Web & Mobile',
     description: 'Nous créons des applications sur mesure, performantes et intuitives, conçues pour offrir une expérience utilisateur exceptionnelle sur toutes les plateformes.',
     points: ['Sites et applications web', 'Applications Android & iOS', 'APIs et intégrations'],
-    icon: Smartphone,
-    gradient: 'from-purple-500 to-fuchsia-600',
+    gradient: 'from-brand-700 to-brand-900',
   },
   {
     title: 'Architecture Cloud & DevOps',
     description: 'Nous bâtissons des infrastructures cloud robustes, sécurisées et évolutives, en automatisant les déploiements pour garantir une performance optimale.',
     points: ['Hébergement et mise en production', 'Automatisation des déploiements', 'Sécurité et supervision'],
-    icon: Cloud,
-    gradient: 'from-sky-500 to-cyan-600',
+    gradient: 'from-brand-500 to-brand-800',
   },
   {
     title: 'Formation et Coaching',
     description: "Nous formons et coachons les jeunes africains pour les aider à développer des solutions numériques sur mesure qui stimulent la croissance et l'innovation.",
     points: ['Bootcamps pratiques', 'Formations intra-entreprise', 'Mentorat individuel'],
-    icon: BookOpen,
-    gradient: 'from-emerald-500 to-teal-600',
+    gradient: 'from-brand-600 to-slate-950',
   },
 ];
 
 // Notre façon de travailler, étape par étape
 const METHOD_STEPS = [
-  { icon: Ear, title: 'Écoute & diagnostic', desc: 'Nous prenons le temps de comprendre votre activité, vos contraintes et vos objectifs avant de proposer quoi que ce soit.' },
-  { icon: PenTool, title: 'Conception & prototype', desc: "Nous imaginons la solution avec vous et la rendons concrète rapidement grâce à des maquettes et prototypes." },
-  { icon: Code, title: 'Développement & déploiement', desc: 'Nous construisons une solution robuste, testée et sécurisée, puis la mettons en production.' },
-  { icon: GraduationCap, title: 'Formation & transfert', desc: 'Nous formons vos équipes pour qu’elles soient autonomes et puissent faire évoluer la solution.' },
+  { title: 'Écoute & diagnostic', desc: 'Nous prenons le temps de comprendre votre activité, vos contraintes et vos objectifs avant de proposer quoi que ce soit.' },
+  { title: 'Conception & prototype', desc: "Nous imaginons la solution avec vous et la rendons concrète rapidement grâce à des maquettes et prototypes." },
+  { title: 'Développement & déploiement', desc: 'Nous construisons une solution robuste, testée et sécurisée, puis la mettons en production.' },
+  { title: 'Formation & transfert', desc: 'Nous formons vos équipes pour qu’elles soient autonomes et puissent faire évoluer la solution.' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -174,7 +160,7 @@ function RotatingWord() {
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           exit={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
           transition={{ duration: 0.45 }}
-          className="inline-block bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 dark:from-indigo-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent"
+          className="inline-block text-brand-600 dark:text-brand-300"
         >
           {ROTATING_WORDS[index]}
         </motion.span>
@@ -203,9 +189,9 @@ function Hero() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-6"
           >
-            <Sparkles size={14} /> À propos de DTech-Africa
+            À propos de DTech-Africa
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -232,7 +218,7 @@ function Hero() {
           >
             <a
               href="#equipe"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-indigo-600 text-white font-semibold rounded-full shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition transform hover:scale-105"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-600 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 hover:bg-brand-700 transition transform hover:scale-105"
             >
               Rencontrer l'équipe <ArrowRight size={18} />
             </a>
@@ -267,28 +253,6 @@ function Hero() {
               </motion.div>
             </div>
           ))}
-
-          {/* Badges flottants */}
-          <motion.div
-            {...float(0.6)}
-            className="absolute top-10 left-0 sm:-left-6 z-30 flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 shadow-xl text-sm font-semibold text-slate-800 dark:text-white"
-          >
-            <BrainCircuit size={18} className="text-indigo-600" /> Data & IA
-          </motion.div>
-          <motion.div
-            {...float(1.8)}
-            className="absolute top-24 right-0 sm:-right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 shadow-xl text-sm font-semibold text-slate-800 dark:text-white"
-          >
-            <Code size={18} className="text-purple-600" /> Web & Mobile
-          </motion.div>
-          <div className="absolute bottom-1/3 left-1/2 -translate-x-1/2 z-30">
-            <motion.div
-              {...float(3)}
-              className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 shadow-xl text-sm font-semibold text-slate-800 dark:text-white whitespace-nowrap"
-            >
-              <GraduationCap size={18} className="text-emerald-600" /> Formation
-            </motion.div>
-          </div>
         </div>
       </div>
     </section>
@@ -310,7 +274,7 @@ function Stats() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent mb-2">
+              <div className="text-4xl md:text-5xl font-extrabold text-brand-600 dark:text-brand-300 mb-2">
                 <CountUp value={s.value} suffix={s.suffix} />
               </div>
               <div className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">{s.label}</div>
@@ -325,23 +289,21 @@ function Stats() {
 function MissionVision() {
   const cards = [
     {
-      icon: Target,
       title: 'Notre mission',
       text: (
         <>
           Nous ne nous contentons pas de créer des technologies. Notre mission est de{' '}
-          <strong className="text-indigo-600 dark:text-indigo-400">transformer les entreprises africaines</strong> en leur
+          <strong className="text-brand-600 dark:text-brand-400">transformer les entreprises africaines</strong> en leur
           fournissant des solutions numériques sur mesure qui stimulent la croissance et l'innovation.
         </>
       ),
     },
     {
-      icon: Eye,
       title: 'Notre vision',
       text: (
         <>
-          Nous croyons au pouvoir de la <strong className="text-indigo-600 dark:text-indigo-400">data</strong> et du{' '}
-          <strong className="text-indigo-600 dark:text-indigo-400">développement logiciel</strong> pour résoudre les défis
+          Nous croyons au pouvoir de la <strong className="text-brand-600 dark:text-brand-400">data</strong> et du{' '}
+          <strong className="text-brand-600 dark:text-brand-400">développement logiciel</strong> pour résoudre les défis
           les plus complexes. Chaque projet est une occasion de construire un avenir numérique plus intelligent pour le continent.
         </>
       ),
@@ -359,49 +321,16 @@ function MissionVision() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="relative overflow-hidden rounded-3xl p-8 md:p-10 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-800 dark:to-slate-800/40 border border-indigo-100 dark:border-slate-700"
+              className="relative overflow-hidden rounded-3xl p-8 md:p-10 bg-gradient-to-br from-brand-50 to-white dark:from-slate-800 dark:to-slate-800/40 border border-brand-100 dark:border-slate-700"
             >
-              <c.icon className="absolute -right-6 -bottom-6 w-40 h-40 text-indigo-100 dark:text-slate-700/50" aria-hidden="true" />
               <div className="relative">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">
-                  <c.icon size={28} />
-                </div>
+                <span className="block w-12 h-1 rounded-full bg-brand-600 mb-6" aria-hidden="true" />
                 <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-4">{c.title}</h2>
                 <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{c.text}</p>
               </div>
             </motion.div>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function TechMarquee() {
-  const reduce = useReducedMotion();
-  const items = [...TECHNOLOGIES, ...TECHNOLOGIES]; // doublé pour une boucle sans coupure
-
-  return (
-    <section className="py-10 border-y border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30 overflow-hidden">
-      <p className="text-center text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-6">
-        Les technologies que nous maîtrisons
-      </p>
-      <div className="relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <motion.div
-          className="flex gap-4 w-max"
-          animate={reduce ? undefined : { x: ['0%', '-50%'] }}
-          transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-        >
-          {items.map((t, i) => (
-            <span
-              key={`${t}-${i}`}
-              aria-hidden={i >= TECHNOLOGIES.length ? 'true' : undefined}
-              className="px-5 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium whitespace-nowrap shadow-sm"
-            >
-              {t}
-            </span>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
@@ -449,13 +378,13 @@ function Expertise() {
                   }}
                   className={`relative overflow-hidden text-left flex items-center gap-4 p-4 rounded-2xl border transition-all ${
                     isActive
-                      ? 'bg-white dark:bg-slate-800 border-indigo-300 dark:border-indigo-500/50 shadow-lg'
+                      ? 'bg-white dark:bg-slate-800 border-brand-300 dark:border-brand-500/50 shadow-lg'
                       : 'bg-transparent border-slate-200 dark:border-slate-700 hover:bg-white/70 dark:hover:bg-slate-800/50'
                   }`}
                 >
-                  <div className={`w-11 h-11 flex-shrink-0 rounded-xl flex items-center justify-center text-white bg-gradient-to-br ${e.gradient}`}>
-                    <e.icon size={22} />
-                  </div>
+                  <span className={`font-display font-bold text-2xl w-9 flex-shrink-0 ${isActive ? 'text-brand-600 dark:text-brand-300' : 'text-slate-300 dark:text-slate-600'}`}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className={`font-semibold ${isActive ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}`}>
                     {e.title}
                   </span>
@@ -463,7 +392,7 @@ function Expertise() {
                   {isActive && playing && (
                     <motion.span
                       key={`progress-${active}`}
-                      className="absolute left-0 bottom-0 h-1 bg-indigo-500"
+                      className="absolute left-0 bottom-0 h-1 bg-brand-500"
                       initial={{ width: '0%' }}
                       animate={{ width: '100%' }}
                       transition={{ duration: EXPERTISE_INTERVAL / 1000, ease: 'linear' }}
@@ -485,9 +414,7 @@ function Expertise() {
                 transition={{ duration: 0.4 }}
                 className={`h-full rounded-3xl p-8 md:p-10 text-white bg-gradient-to-br ${current.gradient} shadow-2xl relative overflow-hidden`}
               >
-                <current.icon className="absolute -right-10 -bottom-10 w-64 h-64 text-white/10" aria-hidden="true" />
                 <div className="relative">
-                  <current.icon size={44} className="mb-6" />
                   <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">{current.title}</h3>
                   <p className="text-white/90 text-lg leading-relaxed mb-8 max-w-xl">{current.description}</p>
                   <ul className="space-y-3 mb-8">
@@ -499,9 +426,7 @@ function Expertise() {
                         transition={{ delay: 0.2 + i * 0.1 }}
                         className="flex items-center gap-3"
                       >
-                        <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-                          <Check size={14} />
-                        </span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0" aria-hidden="true" />
                         {p}
                       </motion.li>
                     ))}
@@ -539,7 +464,7 @@ function Method() {
           {/* Ligne qui se dessine au défilement */}
           <div className="absolute left-7 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
           <div className="absolute left-7 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2" aria-hidden="true">
-            <motion.div className="w-full h-full bg-gradient-to-b from-indigo-500 to-purple-500 origin-top" style={{ scaleY: lineScale }} />
+            <motion.div className="w-full h-full bg-gradient-to-b from-brand-500 to-brand-700 origin-top" style={{ scaleY: lineScale }} />
           </div>
 
           <ol className="space-y-12">
@@ -553,9 +478,9 @@ function Method() {
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true, margin: '-100px' }}
                       transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                      className="w-full h-full rounded-full bg-white dark:bg-slate-900 border-4 border-indigo-500 flex items-center justify-center text-indigo-600 dark:text-indigo-400"
+                      className="w-full h-full rounded-full bg-white dark:bg-slate-900 border-4 border-brand-500 flex items-center justify-center font-display font-bold text-xl text-brand-600 dark:text-brand-400"
                     >
-                      <s.icon size={22} />
+                      {i + 1}
                     </motion.div>
                   </div>
                   <motion.div
@@ -567,7 +492,7 @@ function Method() {
                       left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'
                     }`}
                   >
-                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Étape {i + 1}</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Étape {i + 1}</span>
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-1 mb-2">{s.title}</h3>
                     <p className="text-slate-600 dark:text-slate-300">{s.desc}</p>
                   </motion.div>
@@ -599,13 +524,9 @@ function Values() {
               className="group relative bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-2xl transition-shadow overflow-hidden"
             >
               <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${v.gradient} scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500`} />
-              <motion.div
-                whileHover={{ rotate: [0, -10, 10, 0] }}
-                transition={{ duration: 0.5 }}
-                className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 text-white bg-gradient-to-br ${v.gradient} shadow-lg`}
-              >
-                <v.icon size={30} />
-              </motion.div>
+              <span className="block font-display font-bold text-5xl text-brand-200 dark:text-brand-800 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mb-5">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">{v.title}</h3>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{v.description}</p>
             </motion.div>
@@ -623,12 +544,13 @@ function Team() {
         <SectionHeader
           badge="Notre équipe"
           title="L'équipe derrière la vision"
-          subtitle="Des profils complémentaires en data, en développement et en analyse, unis par la même ambition."
+          subtitle="Des profils complémentaires en data, en développement, en sciences et en communication, unis par la même ambition."
         />
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {TEAM_DATA.map((m, i) => (
             <motion.div
               key={m.id}
+              className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)]"
               custom={i}
               variants={fadeUp}
               initial="hidden"
@@ -644,12 +566,9 @@ function Team() {
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  <div className={`absolute top-4 right-4 w-11 h-11 rounded-xl bg-gradient-to-br ${m.color} text-white flex items-center justify-center shadow-lg`}>
-                    <m.icon size={20} />
-                  </div>
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-xl font-bold text-white">{m.name}</h3>
-                    <p className="text-indigo-200 font-medium text-sm">{m.title}</p>
+                    <p className="text-brand-200 font-medium text-sm">{m.title}</p>
                   </div>
                 </div>
                 <div className="p-6 flex flex-col flex-1">
@@ -658,21 +577,23 @@ function Team() {
                     {m.skills.map((s) => (
                       <span
                         key={s}
-                        className="px-3 py-1 bg-indigo-50 dark:bg-slate-700/60 rounded-full text-xs font-medium text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-slate-600"
+                        className="px-3 py-1 bg-brand-50 dark:bg-slate-700/60 rounded-full text-xs font-medium text-brand-700 dark:text-brand-300 border border-brand-100 dark:border-slate-600"
                       >
                         {s}
                       </span>
                     ))}
                   </div>
+                  {m.link && (
                   <a
                     href={m.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all font-medium text-sm"
+                    className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 text-brand-600 dark:text-brand-300 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500 dark:hover:text-white transition-all font-medium text-sm"
                     aria-label={`Profil LinkedIn de ${m.name}`}
                   >
                     <Linkedin className="w-4 h-4" /> Voir le profil LinkedIn
                   </a>
+                  )}
                 </div>
               </TiltCard>
             </motion.div>
@@ -692,18 +613,18 @@ function FinalCta() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-center text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 shadow-2xl"
+          className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-center text-white bg-gradient-to-r from-brand-600 via-brand-700 to-brand-900 shadow-2xl"
         >
           <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           <div className="relative">
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-white">Prêt à concrétiser vos projets numériques ?</h2>
-            <p className="text-indigo-100 max-w-2xl mx-auto mb-8 text-lg">
+            <p className="text-brand-100 max-w-2xl mx-auto mb-8 text-lg">
               Discutons de vos besoins et découvrez comment DTech-Africa peut propulser votre organisation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-indigo-700 font-semibold rounded-full shadow-lg hover:bg-indigo-50 transition transform hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-brand-700 font-semibold rounded-full shadow-lg hover:bg-brand-50 transition transform hover:scale-105"
               >
                 Contactez-nous <ArrowRight className="w-5 h-5" />
               </Link>
@@ -737,7 +658,6 @@ export default function About() {
       <Hero />
       <Stats />
       <MissionVision />
-      <TechMarquee />
       <Expertise />
       <Method />
       <Values />

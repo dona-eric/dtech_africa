@@ -2,7 +2,6 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Clock } from "lucide-react";
 import NewsletterForm from "../components/NewsletterForm";
 
 import usePageMeta from '../hooks/usePageMeta';
@@ -55,8 +54,8 @@ export default function Insights() {
       </p>
       <NewsletterForm
         className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto"
-        inputClassName="w-full sm:flex-1 px-5 py-3 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none transition-colors"
-        buttonClassName="w-full sm:w-auto px-8 py-3 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors"
+        inputClassName="w-full sm:flex-1 px-5 py-3 rounded-full bg-gray-100 dark:bg-slate-900 border border-gray-300 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 outline-none transition-colors"
+        buttonClassName="w-full sm:w-auto px-8 py-3 rounded-full bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-colors"
       />
     </div>
   );
@@ -105,8 +104,8 @@ export default function Insights() {
                 <span className="text-xs text-gray-500 dark:text-gray-500">
                   {new Date(post.created_at).toLocaleDateString("fr-FR", { year: 'numeric', month: 'long', day: 'numeric' })}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
-                  <Clock size={14} /> Article à venir
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-600 dark:text-brand-400">
+                  Article à venir
                 </span>
               </div>
             </motion.article>

@@ -4,8 +4,8 @@
   "description": "Solutions numériques, Data & IA et formations tech au Bénin et en Afrique.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0d47a1",
+  "background_color": "#18499A",
+  "theme_color": "#18499A",
   "lang": "fr",
   "icons": [
     { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },

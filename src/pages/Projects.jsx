@@ -5,15 +5,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight,
-  Users,
-  Search,
-  X,
-  Layers,
-  FolderKanban,
-  Cpu,
-} from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import usePageMeta from '../hooks/usePageMeta';
 import { PROJECTS_DATA, CATEGORY_STYLE } from '../data/projects';
 import ProjectCover from '../components/ProjectCover';
@@ -86,8 +78,8 @@ function ProjectModal({ project, onClose }) {
                   <X size={22} />
                 </button>
               </div>
-              <p className="flex items-center gap-2 text-slate-500 dark:text-slate-400 mb-6">
-                <Users size={18} /> Client : <strong className="text-slate-700 dark:text-slate-200">{project.client}</strong>
+              <p className="text-slate-500 dark:text-slate-400 mb-6">
+                Client : <strong className="text-slate-700 dark:text-slate-200">{project.client}</strong>
               </p>
               <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-8">{project.description}</p>
               <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Technologies utilisées</h3>
@@ -104,11 +96,11 @@ function ProjectModal({ project, onClose }) {
                   </motion.span>
                 ))}
               </div>
-              <div className="rounded-2xl p-6 bg-indigo-50 dark:bg-indigo-900/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="rounded-2xl p-6 bg-brand-50 dark:bg-brand-900/30 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p className="font-semibold text-slate-900 dark:text-white text-center sm:text-left">Vous avez un projet similaire ?</p>
                 <Link
                   to="/contact?sujet=projet"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-600 text-white font-semibold hover:bg-brand-700 transition"
                 >
                   Parlons-en <ArrowRight size={16} />
                 </Link>
@@ -156,23 +148,23 @@ export default function Projects() {
   };
 
   const stats = [
-    { value: PROJECTS_DATA.length, label: 'projets présentés', icon: FolderKanban },
-    { value: CATEGORIES.length - 1, label: "domaines d'expertise", icon: Layers },
-    { value: ALL_TECHNOLOGIES.length, label: 'technologies utilisées', icon: Cpu },
+    { value: PROJECTS_DATA.length, label: 'projets présentés' },
+    { value: CATEGORIES.length - 1, label: "domaines d'expertise" },
+    { value: ALL_TECHNOLOGIES.length, label: 'technologies utilisées' },
   ];
 
   return (
     <div className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
       {/* ===== En-tête ===== */}
       <section className="relative overflow-hidden">
-        <AnimatedBlobs colors={['bg-indigo-400/20 dark:bg-indigo-500/10', 'bg-teal-400/20 dark:bg-teal-500/10']} />
+        <AnimatedBlobs colors={['bg-brand-400/20 dark:bg-brand-500/10', 'bg-brand-400/20 dark:bg-brand-500/10']} />
         <div className="container mx-auto px-6 pt-16 pb-16 md:pt-24 md:pb-20 relative text-center">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-6"
           >
-            <FolderKanban size={14} /> Portfolio
+            Portfolio
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -181,7 +173,7 @@ export default function Projects() {
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6"
           >
             Des projets qui ont un{' '}
-            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 dark:from-indigo-400 dark:via-purple-400 dark:to-teal-400 bg-clip-text text-transparent">
+            <span className="text-brand-600 dark:text-brand-300">
               impact réel
             </span>
           </motion.h1>
@@ -203,7 +195,6 @@ export default function Projects() {
                 animate="visible"
                 className="rounded-2xl p-4 sm:p-6 bg-white/70 dark:bg-slate-800/70 backdrop-blur border border-slate-200 dark:border-slate-700"
               >
-                <s.icon className="mx-auto mb-2 text-indigo-500" size={22} />
                 <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
                   <CountUp value={s.value} duration={1.2} />
                 </div>
@@ -234,7 +225,7 @@ export default function Projects() {
                     {active && (
                       <motion.span
                         layoutId="project-filter"
-                        className="absolute inset-0 rounded-full bg-indigo-600 shadow-md"
+                        className="absolute inset-0 rounded-full bg-brand-600 shadow-md"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -254,7 +245,7 @@ export default function Projects() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Projet, client ou technologie..."
-                className="w-full pl-12 pr-10 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                className="w-full pl-12 pr-10 py-3 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-brand-500 outline-none transition"
               />
               {searchTerm && (
                 <button
@@ -281,8 +272,8 @@ export default function Projects() {
                   aria-pressed={active}
                   className={`px-3 py-1 text-xs font-mono rounded-md border transition-colors ${
                     active
-                      ? 'bg-indigo-600 border-indigo-600 text-white'
-                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300'
+                      ? 'bg-brand-600 border-brand-600 text-white'
+                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-300'
                   }`}
                 >
                   {t}
@@ -307,17 +298,15 @@ export default function Projects() {
                     <button
                       type="button"
                       onClick={() => setOpenProject(p)}
-                      className="w-full h-full text-left flex flex-col bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-2xl transition-shadow overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/40"
+                      className="w-full h-full text-left flex flex-col bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-2xl transition-shadow overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40"
                     >
                       <ProjectCover project={p} />
                       <div className="p-6 flex flex-col flex-1">
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                           {p.title}
                         </h3>
                         <p className="text-slate-600 dark:text-slate-300 mb-4">{p.description}</p>
-                        <p className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-5">
-                          <Users size={16} /> {p.client}
-                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">Client : {p.client}</p>
                         <div className="flex flex-wrap gap-2 mb-6">
                           {p.technologies.map((t) => (
                             <span key={t} className="text-xs font-mono bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded">
@@ -325,7 +314,7 @@ export default function Projects() {
                             </span>
                           ))}
                         </div>
-                        <span className="mt-auto inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400">
+                        <span className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-400">
                           Voir le projet <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                         </span>
                       </div>
@@ -345,16 +334,9 @@ export default function Projects() {
                 exit={{ opacity: 0 }}
                 className="text-center py-16"
               >
-                <motion.div
-                  animate={reduce ? undefined : { rotate: [0, -10, 10, 0] }}
-                  transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1 }}
-                  className="inline-block mb-4"
-                >
-                  <Search size={48} className="text-slate-400" />
-                </motion.div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Aucun projet trouvé</h3>
                 <p className="text-slate-500 dark:text-slate-400 mb-6">Essayez un autre mot-clé ou une autre catégorie.</p>
-                <button onClick={resetFilters} className="px-5 py-2.5 rounded-full bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+                <button onClick={resetFilters} className="px-5 py-2.5 rounded-full bg-brand-600 text-white font-semibold hover:bg-brand-700 transition">
                   Réinitialiser les filtres
                 </button>
               </motion.div>
@@ -371,18 +353,18 @@ export default function Projects() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-center text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 shadow-2xl"
+            className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-center text-white bg-gradient-to-r from-brand-600 via-brand-700 to-brand-900 shadow-2xl"
           >
             <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
             <div className="relative">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4 text-white">Votre projet pourrait être le prochain</h2>
-              <p className="text-indigo-100 max-w-2xl mx-auto mb-8 text-lg">
+              <p className="text-brand-100 max-w-2xl mx-auto mb-8 text-lg">
                 Racontez-nous votre idée : nous vous aidons à la transformer en une solution concrète et durable.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   to="/contact?sujet=projet"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-indigo-700 font-semibold rounded-full shadow-lg hover:bg-indigo-50 transition transform hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white text-brand-700 font-semibold rounded-full shadow-lg hover:bg-brand-50 transition transform hover:scale-105"
                 >
                   Démarrer un projet <ArrowRight className="w-5 h-5" />
                 </Link>

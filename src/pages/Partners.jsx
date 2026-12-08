@@ -5,31 +5,8 @@ import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReCAPTCHA from 'react-google-recaptcha';
-import {
-  Handshake,
-  Cpu,
-  GraduationCap,
-  Building2,
-  HeartHandshake,
-  Megaphone,
-  Users,
-  Lightbulb,
-  Network,
-  CalendarDays,
-  Wrench,
-  MessageSquare,
-  PhoneCall,
-  FileText,
-  Rocket,
-  Send,
-  Loader2,
-  CheckCircle2,
-  XCircle,
-  ChevronDown,
-  ArrowRight,
-  Check,
-} from 'lucide-react';
-import { sendEmail } from '../SERVICES/mail-service.js';
+import { Send, Loader2, CheckCircle2, XCircle, ChevronDown, ArrowRight } from 'lucide-react';
+import { sendEmail } from '../lib/mail-service.js';
 import usePageMeta from '../hooks/usePageMeta';
 
 // Types de partenariat proposés
@@ -37,8 +14,6 @@ const PARTNER_TYPES = [
   {
     id: 'technologique',
     label: 'Partenaire technologique',
-    icon: Cpu,
-    color: 'from-indigo-500 to-blue-500',
     audience: 'Éditeurs de logiciels, fournisseurs cloud, startups tech',
     benefits: [
       'Intégration de vos outils dans nos projets clients',
@@ -49,8 +24,6 @@ const PARTNER_TYPES = [
   {
     id: 'academique',
     label: 'Partenaire académique',
-    icon: GraduationCap,
-    color: 'from-emerald-500 to-teal-500',
     audience: 'Universités, écoles, centres de formation',
     benefits: [
       'Programmes de formation co-construits et certifiants',
@@ -61,8 +34,6 @@ const PARTNER_TYPES = [
   {
     id: 'entreprise',
     label: 'Entreprise & institution',
-    icon: Building2,
-    color: 'from-purple-500 to-fuchsia-500',
     audience: 'PME, grands comptes, administrations',
     benefits: [
       'Accès prioritaire aux talents que nous formons',
@@ -73,8 +44,6 @@ const PARTNER_TYPES = [
   {
     id: 'impact',
     label: "Partenaire d'impact",
-    icon: HeartHandshake,
-    color: 'from-orange-500 to-rose-500',
     audience: 'ONG, fondations, programmes de développement',
     benefits: [
       "Programmes d'inclusion numérique pour les jeunes",
@@ -86,20 +55,20 @@ const PARTNER_TYPES = [
 
 // Ce que le partenariat apporte
 const ADVANTAGES = [
-  { icon: Megaphone, title: 'Visibilité', desc: 'Votre marque mise en avant sur nos supports, événements et réseaux sociaux.' },
-  { icon: Users, title: 'Accès aux talents', desc: 'Rencontrez des profils Data, IA et développement formés sur des projets concrets.' },
-  { icon: Lightbulb, title: 'Co-innovation', desc: 'Concevons ensemble des solutions adaptées aux réalités du marché africain.' },
-  { icon: Network, title: 'Réseau', desc: "Rejoignez un écosystème d'entreprises, d'écoles et d'acteurs tech engagés." },
-  { icon: CalendarDays, title: 'Événements', desc: 'Participez à nos ateliers, bootcamps et rencontres en tant que partenaire.' },
-  { icon: Wrench, title: 'Expertise technique', desc: 'Bénéficiez du savoir-faire de notre équipe en data, cloud et développement.' },
+  { title: 'Visibilité', desc: 'Votre marque mise en avant sur nos supports, événements et réseaux sociaux.' },
+  { title: 'Accès aux talents', desc: 'Rencontrez des profils Data, IA et développement formés sur des projets concrets.' },
+  { title: 'Co-innovation', desc: 'Concevons ensemble des solutions adaptées aux réalités du marché africain.' },
+  { title: 'Réseau', desc: "Rejoignez un écosystème d'entreprises, d'écoles et d'acteurs tech engagés." },
+  { title: 'Événements', desc: 'Participez à nos ateliers, bootcamps et rencontres en tant que partenaire.' },
+  { title: 'Expertise technique', desc: 'Bénéficiez du savoir-faire de notre équipe en data, cloud et développement.' },
 ];
 
 // Étapes du processus
 const STEPS = [
-  { icon: MessageSquare, title: 'Prise de contact', desc: 'Vous remplissez le formulaire ci-dessous en quelques minutes.' },
-  { icon: PhoneCall, title: 'Échange découverte', desc: 'Un appel pour comprendre vos objectifs et vos attentes.' },
-  { icon: FileText, title: 'Proposition sur mesure', desc: 'Nous vous proposons un partenariat adapté, avec des engagements clairs.' },
-  { icon: Rocket, title: 'Lancement & suivi', desc: 'Nous lançons les premières actions et faisons des points réguliers.' },
+  { title: 'Prise de contact', desc: 'Vous remplissez le formulaire ci-dessous en quelques minutes.' },
+  { title: 'Échange découverte', desc: 'Un appel pour comprendre vos objectifs et vos attentes.' },
+  { title: 'Proposition sur mesure', desc: 'Nous vous proposons un partenariat adapté, avec des engagements clairs.' },
+  { title: 'Lancement & suivi', desc: 'Nous lançons les premières actions et faisons des points réguliers.' },
 ];
 
 const FAQ_ITEMS = [
@@ -138,13 +107,13 @@ const fadeUp = {
 };
 
 const inputClass =
-  'w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition';
+  'w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition';
 const labelClass = 'block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1';
 
 function SectionHeader({ badge, title, subtitle }) {
   return (
     <div className="max-w-3xl mx-auto text-center mb-14">
-      <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-4">
+      <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-4">
         {badge}
       </span>
       <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">{title}</h2>
@@ -234,9 +203,9 @@ export default function Partners() {
   return (
     <div className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
       {/* ===== En-tête ===== */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-600 text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-brand-600 text-white">
         <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-blue-400/20 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-brand-400/20 blur-3xl" aria-hidden="true" />
         <div className="container mx-auto px-6 py-24 md:py-32 relative text-center">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
@@ -244,7 +213,7 @@ export default function Partners() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-white/15 rounded-full mb-6"
           >
-            <Handshake size={16} /> Programme Partenaires DTech-Africa
+            Programme Partenaires DTech-Africa
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: -20 }}
@@ -260,7 +229,7 @@ export default function Partners() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.25 }}
-            className="text-lg md:text-xl text-indigo-100 max-w-2xl mx-auto mb-10"
+            className="text-lg md:text-xl text-brand-100 max-w-2xl mx-auto mb-10"
           >
             Entreprises, écoles, ONG ou acteurs tech : associez-vous à DTech-Africa pour former des talents, innover
             et créer des solutions qui ont un impact réel.
@@ -273,7 +242,7 @@ export default function Partners() {
           >
             <a
               href="#candidature"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-700 font-semibold rounded-full shadow-lg hover:bg-indigo-50 transition transform hover:scale-105"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-brand-700 font-semibold rounded-full shadow-lg hover:bg-brand-50 transition transform hover:scale-105"
             >
               Proposer un partenariat <ArrowRight size={18} />
             </a>
@@ -306,15 +275,15 @@ export default function Partners() {
                 viewport={{ once: true, margin: '-50px' }}
                 className="group flex flex-col bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all"
               >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${t.color} text-white flex items-center justify-center mb-6 shadow-md`}>
-                  <t.icon size={28} />
-                </div>
+                <span className="font-display font-bold text-4xl leading-none text-brand-200 dark:text-brand-800 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mb-5" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">{t.label}</h3>
-                <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium mb-5">{t.audience}</p>
+                <p className="text-sm text-brand-600 dark:text-brand-400 font-medium mb-5">{t.audience}</p>
                 <ul className="space-y-3 mb-8 flex-1">
                   {t.benefits.map((b) => (
                     <li key={b} className="flex items-start gap-3 text-slate-600 dark:text-slate-300">
-                      <Check size={18} className="text-emerald-500 flex-shrink-0 mt-0.5" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-brand-400 flex-shrink-0 mt-2.5" aria-hidden="true" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -322,7 +291,7 @@ export default function Partners() {
                 <button
                   type="button"
                   onClick={() => chooseType(t.label)}
-                  className="inline-flex items-center gap-2 font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 transition-colors self-start"
+                  className="inline-flex items-center gap-2 font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 transition-colors self-start"
                 >
                   Choisir cette formule
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
@@ -352,9 +321,7 @@ export default function Partners() {
                 viewport={{ once: true, margin: '-50px' }}
                 className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700"
               >
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
-                  <a.icon size={24} />
-                </div>
+                <span className="block w-8 h-1 rounded-full bg-brand-600 dark:bg-brand-400 mb-4" aria-hidden="true" />
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{a.title}</h3>
                 <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{a.desc}</p>
               </motion.div>
@@ -378,11 +345,8 @@ export default function Partners() {
                 viewport={{ once: true, margin: '-50px' }}
                 className="relative text-center"
               >
-                <div className="relative mx-auto w-16 h-16 rounded-full bg-indigo-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/30">
-                  <s.icon size={26} />
-                  <span className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center justify-center border-2 border-indigo-600">
-                    {i + 1}
-                  </span>
+                <div className="mx-auto w-16 h-16 rounded-full bg-brand-600 text-white flex items-center justify-center mb-5 font-display font-bold text-2xl" aria-hidden="true">
+                  {i + 1}
                 </div>
                 <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{s.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300">{s.desc}</p>
@@ -397,7 +361,7 @@ export default function Partners() {
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
             <div className="lg:col-span-2">
-              <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-4">
+              <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-4">
                 Candidature
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Parlons de votre projet</h2>
@@ -408,7 +372,7 @@ export default function Partners() {
               <div className="space-y-4">
                 {['Réponse personnalisée', 'Premier échange sans engagement', 'Partenariat adapté à vos moyens'].map((item) => (
                   <div key={item} className="flex items-center gap-3 text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 size={20} className="text-emerald-500 flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-600 dark:bg-brand-400 flex-shrink-0" aria-hidden="true" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -518,7 +482,7 @@ export default function Partners() {
               <button
                 type="submit"
                 disabled={isSending}
-                className="w-full px-6 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 disabled:cursor-not-allowed text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-3 transition"
+                className="w-full px-6 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 disabled:cursor-not-allowed text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-3 transition"
               >
                 {isSending ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                 {isSending ? 'Envoi en cours...' : 'Envoyer ma demande de partenariat'}
@@ -564,7 +528,7 @@ export default function Partners() {
           </div>
           <p className="text-center text-slate-600 dark:text-slate-400 mt-10">
             Une autre question ?{' '}
-            <Link to="/contact" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            <Link to="/contact" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">
               Contactez-nous
             </Link>
           </p>

@@ -5,27 +5,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import ReCAPTCHA from "react-google-recaptcha";
-import { sendEmail } from "../SERVICES/mail-service.js";
+import { sendEmail } from "../lib/mail-service.js";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import {
-  User,
-  Clock,
-  ArrowRight,
-  CheckCircle2,
-  X,
-  Send,
-  HelpCircle,
-  ChevronDown,
-  Award,
-  Laptop,
-  Sparkles,
-  Layers,
-  Loader2,
-  XCircle,
-  PhoneCall,
-  Building2,
-  Handshake,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, X, Send, ChevronDown, Loader2, XCircle } from "lucide-react";
 import usePageMeta from '../hooks/usePageMeta';
 import { FORMATIONS_DATA } from '../data/formations';
 import { fadeUp, SectionHeader, CountUp, TiltCard, AnimatedBlobs } from '../components/ui/motion';
@@ -34,22 +16,18 @@ import { fadeUp, SectionHeader, CountUp, TiltCard, AnimatedBlobs } from '../comp
 // Piliers de la méthode DTech
 const PILIERS = [
   {
-    icon: Laptop,
     title: "100% Pratique & Projets Réels",
     desc: "Pas de cours théoriques ennuyeux. Vous construisez des projets concrets adaptés au marché africain et international."
   },
   {
-    icon: User,
     title: "Formateurs & Mentors Experts",
     desc: "Un accompagnement individuel par des Data Scientists et Ingenieurs Logiciel en activité dans l'industrie."
   },
   {
-    icon: Layers,
     title: "Format Hybride & Souple",
     desc: "Suivez vos cours en ligne ou en présentiel avec des horaires adaptés aux étudiants et professionnels."
   },
   {
-    icon: Award,
     title: "Attestation & Insertion",
     desc: "Recevez une certification reconnue et intégrez notre réseau de talents pour des opportunités."
   }
@@ -79,10 +57,10 @@ const CATEGORIES = ["Toutes", "Data & IA", "Développement Web", "Cybersécurit�
 
 // Parcours de l'apprenant, de l'inscription à l'attestation
 const PARCOURS = [
-  { icon: Send, title: "Pré-inscription", desc: "Choisissez votre formation et remplissez le formulaire en 2 minutes." },
-  { icon: PhoneCall, title: "Échange & validation", desc: "Nous vous rappelons pour confirmer votre niveau, le format et les modalités." },
-  { icon: Laptop, title: "Apprentissage pratique", desc: "Sessions en direct, exercices pratiques et mentorat individuel." },
-  { icon: Award, title: "Projet final & attestation", desc: "Validez votre projet de fin de parcours et recevez votre attestation." },
+  { title: "Pré-inscription", desc: "Choisissez votre formation et remplissez le formulaire en 2 minutes." },
+  { title: "Échange & validation", desc: "Nous vous rappelons pour confirmer votre niveau, le format et les modalités." },
+  { title: "Apprentissage pratique", desc: "Sessions en direct, exercices pratiques et mentorat individuel." },
+  { title: "Projet final & attestation", desc: "Validez votre projet de fin de parcours et recevez votre attestation." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -109,7 +87,6 @@ function FormationDeck({ onEnroll }) {
     >
       {order.map((id, pos) => {
         const f = FORMATIONS_DATA.find((x) => x.id === id);
-        const Icon = f.icon;
         const isFront = pos === 0;
         return (
           <motion.div
@@ -125,12 +102,7 @@ function FormationDeck({ onEnroll }) {
             transition={{ type: "spring", stiffness: 200, damping: 24 }}
             aria-hidden={!isFront}
           >
-            <div className="flex items-center justify-between mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-                <Icon size={24} />
-              </div>
-              <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">{f.badge}</span>
-            </div>
+            <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-6">{f.badge}</span>
             <p className="text-xs uppercase tracking-wider text-white/70 mb-1">{f.category}</p>
             <h3 className="text-xl font-bold mb-4 text-white leading-snug">{f.title}</h3>
             <div className="flex flex-wrap gap-2 mb-6">
@@ -139,7 +111,7 @@ function FormationDeck({ onEnroll }) {
               ))}
             </div>
             <div className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-1.5"><Clock size={16} /> {f.duration}</span>
+              <span>{f.duration}</span>
               <button
                 type="button"
                 tabIndex={isFront ? 0 : -1}
@@ -157,18 +129,11 @@ function FormationDeck({ onEnroll }) {
 }
 
 function FormationCard({ formation, onEnroll }) {
-  const Icon = formation.icon;
   return (
     <TiltCard max={5} className="group h-full flex flex-col bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700/60 rounded-3xl shadow-lg hover:shadow-2xl transition-shadow overflow-hidden">
       {/* Bandeau coloré */}
       <div className={`relative p-6 bg-gradient-to-br ${formation.gradient} text-white overflow-hidden`}>
-        <Icon className="absolute -right-6 -bottom-6 w-28 h-28 text-white/15 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true" />
-        <div className="relative flex items-center justify-between mb-4">
-          <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
-            <Icon size={24} />
-          </div>
-          <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">{formation.badge}</span>
-        </div>
+        <span className="relative inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-4">{formation.badge}</span>
         <p className="relative text-xs uppercase tracking-wider text-white/75">{formation.category}</p>
         <h3 className="relative text-xl font-bold leading-snug text-white">{formation.title}</h3>
       </div>
@@ -176,21 +141,20 @@ function FormationCard({ formation, onEnroll }) {
       <div className="p-6 flex flex-col flex-1">
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">{formation.description}</p>
 
-        <div className="grid grid-cols-2 gap-3 text-sm mb-5">
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300">
-            <Clock size={16} className="text-indigo-500 flex-shrink-0" />
-            <span className="font-semibold">{formation.duration}</span>
+        <dl className="text-sm mb-5 space-y-1.5">
+          <div className="flex gap-2">
+            <dt className="text-slate-500 dark:text-slate-400">Durée :</dt>
+            <dd className="font-semibold text-slate-800 dark:text-slate-200">{formation.duration}</dd>
           </div>
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-slate-700 dark:text-slate-300">
-            <Laptop size={16} className="text-indigo-500 flex-shrink-0" />
-            <span className="font-semibold text-xs leading-tight">{formation.modalite}</span>
+          <div className="flex gap-2">
+            <dt className="text-slate-500 dark:text-slate-400">Format :</dt>
+            <dd className="font-semibold text-slate-800 dark:text-slate-200">{formation.modalite}</dd>
           </div>
-        </div>
-
-        <div className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400 mb-5">
-          <User size={16} className="text-indigo-500 mt-0.5 flex-shrink-0" />
-          <span>{formation.target}</span>
-        </div>
+          <div className="flex gap-2">
+            <dt className="text-slate-500 dark:text-slate-400 flex-shrink-0">Pour :</dt>
+            <dd className="text-slate-700 dark:text-slate-300">{formation.target}</dd>
+          </div>
+        </dl>
 
         <div className="flex flex-wrap gap-1.5 mb-6">
           {formation.skills.map((skill) => (
@@ -232,10 +196,10 @@ function Parcours() {
         <div ref={ref} className="relative">
           {/* Ligne de progression (horizontale sur grand écran, verticale sur mobile) */}
           <div className="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-1 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-            <motion.div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 origin-left" style={{ scaleX: progress }} />
+            <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700 origin-left" style={{ scaleX: progress }} />
           </div>
           <div className="md:hidden absolute top-0 bottom-0 left-8 w-1 -translate-x-1/2 rounded-full bg-slate-200 dark:bg-slate-700" aria-hidden="true">
-            <motion.div className="w-full h-full rounded-full bg-gradient-to-b from-indigo-500 to-purple-500 origin-top" style={{ scaleY: progress }} />
+            <motion.div className="w-full h-full rounded-full bg-gradient-to-b from-brand-500 to-brand-700 origin-top" style={{ scaleY: progress }} />
           </div>
 
           <ol className="relative grid md:grid-cols-4 gap-10 md:gap-6">
@@ -249,11 +213,8 @@ function Parcours() {
                 viewport={{ once: true, margin: "-60px" }}
                 className="flex md:flex-col items-start md:items-center gap-5 md:text-center"
               >
-                <div className="relative z-10 w-16 h-16 flex-shrink-0 rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-lg">
-                  <step.icon size={26} />
-                  <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">
-                    {i + 1}
-                  </span>
+                <div className="relative z-10 w-16 h-16 flex-shrink-0 rounded-full bg-white dark:bg-slate-900 border-2 border-brand-500 text-brand-600 dark:text-brand-400 flex items-center justify-center shadow-lg font-display font-bold text-2xl">
+                  {i + 1}
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">{step.title}</h3>
@@ -376,15 +337,15 @@ export default function Formations() {
 
       {/* ===== En-tête ===== */}
       <section className="relative overflow-hidden">
-        <AnimatedBlobs colors={["bg-indigo-400/20 dark:bg-indigo-500/10", "bg-emerald-400/20 dark:bg-emerald-500/10"]} />
+        <AnimatedBlobs colors={["bg-brand-400/20 dark:bg-brand-500/10", "bg-brand-300/20 dark:bg-brand-700/10"]} />
         <div className="container mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 relative grid lg:grid-cols-2 gap-16 items-center">
           <div className="text-center lg:text-left">
             <motion.span
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-6"
             >
-              <Sparkles size={14} /> Bootcamps & Formations DTech-Africa
+              Bootcamps & Formations DTech-Africa
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -393,7 +354,7 @@ export default function Formations() {
               className="text-4xl sm:text-5xl font-extrabold leading-tight mb-6"
             >
               Formez-vous aux compétences tech{" "}
-              <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 dark:from-indigo-400 dark:via-purple-400 dark:to-emerald-400 bg-clip-text text-transparent">
+              <span className="text-brand-600 dark:text-brand-300">
                 les plus recherchées
               </span>
             </motion.h1>
@@ -414,7 +375,7 @@ export default function Formations() {
             >
               <a
                 href="#catalogue"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-indigo-600 text-white font-semibold rounded-full shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition transform hover:scale-105"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-brand-600 text-white font-semibold rounded-full shadow-lg shadow-brand-500/30 hover:bg-brand-700 transition transform hover:scale-105"
               >
                 Voir les formations <ArrowRight size={18} />
               </a>
@@ -432,7 +393,7 @@ export default function Formations() {
                 { value: 2, suffix: "", label: "formats : en ligne & présentiel" },
               ].map((k) => (
                 <div key={k.label} className="text-center lg:text-left">
-                  <div className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                  <div className="text-3xl font-extrabold text-brand-600 dark:text-brand-400">
                     <CountUp value={k.value} suffix={k.suffix} duration={1.2} />
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400 leading-tight">{k.label}</div>
@@ -473,7 +434,7 @@ export default function Formations() {
                   {active && (
                     <motion.span
                       layoutId="formation-filter"
-                      className="absolute inset-0 rounded-full bg-indigo-600 shadow-md shadow-indigo-500/30"
+                      className="absolute inset-0 rounded-full bg-brand-600 shadow-md shadow-brand-500/30"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -525,14 +486,10 @@ export default function Formations() {
                 whileHover={{ y: -8 }}
                 className="group relative bg-white dark:bg-slate-800 p-7 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-md hover:shadow-xl transition-shadow overflow-hidden"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
-                <motion.div
-                  whileHover={{ rotate: [0, -10, 10, 0] }}
-                  transition={{ duration: 0.5 }}
-                  className="w-14 h-14 bg-indigo-50 dark:bg-indigo-900/40 rounded-2xl flex items-center justify-center mb-5 text-indigo-600 dark:text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white transition-colors"
-                >
-                  <pilier.icon size={26} />
-                </motion.div>
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 to-brand-700 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
+                <span className="block font-display font-bold text-4xl text-brand-200 dark:text-brand-800 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors mb-4">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
                 <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">{pilier.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{pilier.desc}</p>
               </motion.div>
@@ -557,19 +514,16 @@ export default function Formations() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   className={`bg-white dark:bg-slate-800 border rounded-2xl overflow-hidden transition-colors ${
-                    open ? "border-indigo-300 dark:border-indigo-500/50 shadow-md" : "border-slate-200 dark:border-slate-700"
+                    open ? "border-brand-300 dark:border-brand-500/50 shadow-md" : "border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   <button
                     onClick={() => setOpenFaq(open ? null : idx)}
                     aria-expanded={open}
-                    className="w-full p-6 text-left font-semibold text-slate-900 dark:text-white flex justify-between items-center gap-4 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                    className="w-full p-6 text-left font-semibold text-slate-900 dark:text-white flex justify-between items-center gap-4 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                   >
-                    <span className="flex items-center gap-3">
-                      <HelpCircle size={18} className="text-indigo-500 flex-shrink-0" />
-                      {faq.question}
-                    </span>
-                    <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 flex-shrink-0 ${open ? "rotate-180 text-indigo-600" : ""}`} />
+                    <span>{faq.question}</span>
+                    <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 flex-shrink-0 ${open ? "rotate-180 text-brand-600" : ""}`} />
                   </button>
                   <AnimatePresence initial={false}>
                     {open && (
@@ -598,23 +552,22 @@ export default function Formations() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-white bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 shadow-2xl"
+            className="relative overflow-hidden rounded-3xl p-10 sm:p-14 text-white bg-gradient-to-r from-brand-600 via-brand-700 to-brand-900 shadow-2xl"
           >
             <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
-            <Building2 className="absolute -left-8 -bottom-8 w-48 h-48 text-white/5" aria-hidden="true" />
             <div className="relative grid lg:grid-cols-3 gap-10 items-center">
               <div className="lg:col-span-2 text-center lg:text-left">
                 <h2 className="text-2xl md:text-3xl font-extrabold mb-4 text-white">
                   Vous souhaitez une formation sur mesure pour votre entreprise ?
                 </h2>
-                <p className="text-indigo-100 text-base md:text-lg max-w-2xl">
+                <p className="text-brand-100 text-base md:text-lg max-w-2xl">
                   Nous concevons des programmes intra-entreprise adaptés aux besoins spécifiques de vos équipes techniques.
                 </p>
               </div>
               <div className="flex flex-col gap-3">
                 <Link
                   to="/contact?sujet=formation"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-indigo-700 font-bold rounded-full shadow-lg hover:bg-indigo-50 transition transform hover:scale-105"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-brand-700 font-bold rounded-full shadow-lg hover:bg-brand-50 transition transform hover:scale-105"
                 >
                   Demander un devis entreprise <ArrowRight size={18} />
                 </Link>
@@ -622,7 +575,7 @@ export default function Formations() {
                   to="/partenaires"
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/40 text-white font-semibold rounded-full hover:bg-white/10 transition"
                 >
-                  <Handshake size={18} /> Devenir partenaire académique
+                  Devenir partenaire académique
                 </Link>
               </div>
             </div>
@@ -664,7 +617,7 @@ export default function Formations() {
               ) : (
                 <div>
                   <div className="mb-6">
-                    <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                    <span className="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
                       Pré-inscription
                     </span>
                     <h3 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
@@ -686,7 +639,7 @@ export default function Formations() {
                         placeholder="Ex: Jean Koffi"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition"
                       />
                     </div>
 
@@ -701,7 +654,7 @@ export default function Formations() {
                           placeholder="jean@example.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition"
                         />
                       </div>
                       <div>
@@ -714,7 +667,7 @@ export default function Formations() {
                           placeholder="+229 01 00 00 00"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition"
                         />
                       </div>
                     </div>
@@ -726,7 +679,7 @@ export default function Formations() {
                       <select
                         value={formData.modalite}
                         onChange={(e) => setFormData({ ...formData, modalite: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition"
                       >
                         <option value="En ligne">En ligne (Live Zoom / Google Meet)</option>
                         <option value="Présentiel">Présentiel (Atelier pratique)</option>
@@ -743,7 +696,7 @@ export default function Formations() {
                         placeholder="Avez-vous des attentes particulières ?"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition resize-none"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition resize-none"
                       ></textarea>
                     </div>
 
@@ -774,7 +727,7 @@ export default function Formations() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 disabled:cursor-not-allowed text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-2"
+                      className="w-full py-3.5 px-4 bg-brand-600 hover:bg-brand-700 disabled:bg-brand-400 disabled:cursor-not-allowed text-white font-semibold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 mt-2"
                     >
                       {sending ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
                       <span>{sending ? "Envoi en cours..." : "Valider ma pré-inscription"}</span>

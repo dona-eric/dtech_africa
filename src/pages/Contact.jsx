@@ -6,29 +6,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReCAPTCHA from 'react-google-recaptcha';
-import {
-  Loader2,
-  CheckCircle2,
-  XCircle,
-  Mail,
-  User,
-  Phone,
-  MapPin,
-  MessageSquare,
-  Copy,
-  Check,
-  Clock,
-  Send,
-  Rocket,
-  GraduationCap,
-  Handshake,
-  HelpCircle,
-  ArrowRight,
-  Inbox,
-  CalendarCheck,
-  MessageCircle,
-} from 'lucide-react';
-import { sendEmail } from '../SERVICES/mail-service.js';
+import { Loader2, CheckCircle2, XCircle, Mail, Phone, MapPin, Copy, Check, Send, ArrowRight, MessageCircle } from 'lucide-react';
+import { sendEmail } from '../lib/mail-service.js';
 import usePageMeta from '../hooks/usePageMeta';
 import { fadeUp, AnimatedBlobs } from '../components/ui/motion';
 
@@ -40,16 +19,16 @@ const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT_ADDR
 const MAX_MESSAGE = 2000;
 
 const TOPICS = [
-  { id: 'projet', label: 'Projet numérique', icon: Rocket },
-  { id: 'formation', label: 'Formation', icon: GraduationCap },
-  { id: 'partenariat', label: 'Partenariat', icon: Handshake },
-  { id: 'autre', label: 'Autre', icon: HelpCircle },
+  { id: 'projet', label: 'Projet numérique' },
+  { id: 'formation', label: 'Formation' },
+  { id: 'partenariat', label: 'Partenariat' },
+  { id: 'autre', label: 'Autre' },
 ];
 
 const NEXT_STEPS = [
-  { icon: Inbox, title: 'Nous lisons votre message', desc: 'Chaque demande est lue par un membre de l’équipe, pas par un robot.' },
-  { icon: MessageCircle, title: 'Nous vous répondons sous 24h', desc: 'Par email ou par WhatsApp, selon ce qui vous convient le mieux.' },
-  { icon: CalendarCheck, title: 'Un premier échange', desc: 'Nous planifions un appel pour comprendre votre besoin en détail.' },
+  { title: 'Nous lisons votre message', desc: 'Chaque demande est lue par un membre de l’équipe, pas par un robot.' },
+  { title: 'Nous vous répondons sous 24h', desc: 'Par email ou par WhatsApp, selon ce qui vous convient le mieux.' },
+  { title: 'Un premier échange', desc: 'Nous planifions un appel pour comprendre votre besoin en détail.' },
 ];
 
 // Ouvert du lundi au vendredi, de 9h à 18h, heure du Bénin
@@ -93,7 +72,7 @@ function CopyButton({ value, label }) {
       type="button"
       onClick={copy}
       aria-label={`Copier ${label}`}
-      className="relative p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-700 transition"
+      className="relative p-2 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-slate-700 transition"
     >
       <AnimatePresence mode="wait" initial={false}>
         {copied ? (
@@ -123,7 +102,7 @@ function CopyButton({ value, label }) {
 }
 
 const inputClass =
-  'w-full pl-12 pr-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition';
+  'w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition';
 
 export default function Contact() {
   usePageMeta({
@@ -193,9 +172,9 @@ export default function Contact() {
   };
 
   const channels = [
-    { icon: Mail, title: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, copy: 'l’adresse email', color: 'from-indigo-500 to-blue-600' },
-    { icon: Phone, title: 'Téléphone', value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE.replace(/\s/g, '')}`, copy: 'le numéro', color: 'from-purple-500 to-fuchsia-600' },
-    { icon: MapPin, title: 'Adresse', value: CONTACT_ADDRESS, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_ADDRESS)}`, external: true, color: 'from-emerald-500 to-teal-600' },
+    { icon: Mail, title: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, copy: 'l’adresse email', color: 'from-brand-500 to-brand-600' },
+    { icon: Phone, title: 'Téléphone', value: CONTACT_PHONE, href: `tel:${CONTACT_PHONE.replace(/\s/g, '')}`, copy: 'le numéro', color: 'from-brand-700 to-brand-900' },
+    { icon: MapPin, title: 'Adresse', value: CONTACT_ADDRESS, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_ADDRESS)}`, external: true, color: 'from-brand-600 to-slate-950' },
   ];
 
   const messageLength = form.message.length;
@@ -209,9 +188,9 @@ export default function Contact() {
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-6"
           >
-            <MessageSquare size={14} /> Contact
+            Contact
           </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -220,7 +199,7 @@ export default function Contact() {
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6"
           >
             Parlons de votre{' '}
-            <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 dark:from-indigo-400 dark:via-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+            <span className="text-brand-600 dark:text-brand-300">
               projet
             </span>
           </motion.h1>
@@ -252,7 +231,7 @@ export default function Contact() {
               {openNow ? 'Nous sommes disponibles maintenant' : 'Fermé : nous vous répondons dès la réouverture'}
             </span>
             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-              <Clock size={16} /> Lun - Ven : 9h00 - 18h00
+              Lun - Ven : 9h00 - 18h00
             </span>
           </motion.div>
         </div>
@@ -271,7 +250,7 @@ export default function Contact() {
               initial="hidden"
               animate="visible"
               whileHover={{ y: -6 }}
-              className="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-[box-shadow,border-color]"
+              className="group flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl hover:border-brand-300 dark:hover:border-brand-500/50 transition-[box-shadow,border-color]"
             >
               <div className={`w-12 h-12 flex-shrink-0 rounded-xl bg-gradient-to-br ${c.color} text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform`}>
                 <c.icon size={22} />
@@ -346,20 +325,19 @@ export default function Contact() {
                             type="button"
                             onClick={() => setTopic(t.id)}
                             aria-pressed={active}
-                            className={`relative flex flex-col items-center gap-1.5 px-3 py-3 rounded-xl border text-sm font-medium transition-colors ${
+                            className={`relative flex items-center justify-center px-3 py-3 rounded-xl border text-sm font-medium transition-colors ${
                               active
                                 ? 'border-transparent text-white'
-                                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-500/50'
+                                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand-300 dark:hover:border-brand-500/50'
                             }`}
                           >
                             {active && (
                               <motion.span
                                 layoutId="contact-topic"
-                                className="absolute inset-0 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 shadow-md"
+                                className="absolute inset-0 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 shadow-md"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                               />
                             )}
-                            <t.icon size={20} className="relative" />
                             <span className="relative">{t.label}</span>
                           </button>
                         );
@@ -371,7 +349,7 @@ export default function Contact() {
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="text-sm text-indigo-700 dark:text-indigo-300 mt-3 overflow-hidden"
+                          className="text-sm text-brand-700 dark:text-brand-300 mt-3 overflow-hidden"
                         >
                           Astuce : notre{' '}
                           <Link to="/partenaires#candidature" className="font-semibold underline">
@@ -387,14 +365,12 @@ export default function Contact() {
                     <div>
                       <label htmlFor="c-name" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Votre nom</label>
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                         <input id="c-name" name="name" value={form.name} onChange={handleChange} autoComplete="name" className={inputClass} placeholder="Votre nom complet" />
                       </div>
                     </div>
                     <div>
                       <label htmlFor="c-email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Votre email</label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
                         <input id="c-email" name="email" type="email" value={form.email} onChange={handleChange} autoComplete="email" className={inputClass} placeholder="vous@exemple.com" />
                       </div>
                     </div>
@@ -408,7 +384,6 @@ export default function Contact() {
                       </span>
                     </div>
                     <div className="relative">
-                      <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-slate-400" />
                       <textarea
                         id="c-msg"
                         name="message"
@@ -422,7 +397,7 @@ export default function Contact() {
                     {/* Jauge de longueur du message */}
                     <div className="h-1 mt-2 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
                       <motion.div
-                        className={`h-full ${messageLength > MAX_MESSAGE ? 'bg-red-500' : 'bg-indigo-500'}`}
+                        className={`h-full ${messageLength > MAX_MESSAGE ? 'bg-red-500' : 'bg-brand-500'}`}
                         animate={{ width: `${Math.min(100, (messageLength / MAX_MESSAGE) * 100)}%` }}
                         transition={{ duration: 0.2 }}
                       />
@@ -464,7 +439,7 @@ export default function Contact() {
                     disabled={isSending}
                     whileHover={isSending ? undefined : { scale: 1.02 }}
                     whileTap={isSending ? undefined : { scale: 0.98 }}
-                    className="w-full px-6 py-4 rounded-xl text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-3 bg-gradient-to-r from-indigo-600 to-purple-600 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full px-6 py-4 rounded-xl text-white font-semibold text-lg shadow-lg flex items-center justify-center gap-3 bg-gradient-to-r from-brand-600 to-brand-800 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSending ? <Loader2 className="animate-spin w-5 h-5" /> : <Send className="w-5 h-5" />}
                     {isSending ? 'Envoi en cours...' : 'Envoyer mon message'}
@@ -481,7 +456,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="rounded-3xl p-8 bg-gradient-to-br from-indigo-600 to-purple-700 text-white shadow-xl"
+              className="rounded-3xl p-8 bg-gradient-to-br from-brand-600 to-brand-900 text-white shadow-xl"
             >
               <h3 className="text-xl font-bold mb-6 text-white">Et ensuite ?</h3>
               <ol className="space-y-6">
@@ -495,14 +470,14 @@ export default function Contact() {
                     className="flex gap-4"
                   >
                     <div className="relative flex-shrink-0">
-                      <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-                        <s.icon size={20} />
+                      <div className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center font-display font-bold text-lg">
+                        {i + 1}
                       </div>
                       {i < NEXT_STEPS.length - 1 && <div className="absolute left-1/2 top-12 w-px h-6 bg-white/30" aria-hidden="true" />}
                     </div>
                     <div>
                       <p className="font-semibold">{s.title}</p>
-                      <p className="text-sm text-indigo-100">{s.desc}</p>
+                      <p className="text-sm text-brand-100">{s.desc}</p>
                     </div>
                   </motion.li>
                 ))}
@@ -537,7 +512,7 @@ export default function Contact() {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_ADDRESS)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-2 px-5 py-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                className="flex items-center justify-between gap-2 px-5 py-4 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 transition"
               >
                 <span className="flex items-center gap-2">
                   <MapPin size={16} /> {CONTACT_ADDRESS}

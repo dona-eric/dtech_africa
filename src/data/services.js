@@ -1,8 +1,6 @@
 // src/data/services.js
 // Les 4 services de DTech-Africa : utilisés par la page Services et la page d'accueil.
 
-import { Code, Database, Shield, Cloud } from 'lucide-react';
-
 export const SERVICES = [
   {
     id: 'developpement',
@@ -18,9 +16,8 @@ export const SERVICES = [
       'APIs, intégrations et paiements en ligne',
     ],
     tech: ['React', 'Node.js', 'React Native', 'FastAPI', 'MongoDB'],
-    icon: Code,
-    gradient: 'from-indigo-500 to-blue-600',
-    accent: 'text-indigo-600 dark:text-indigo-400',
+    gradient: 'from-brand-500 to-brand-600',
+    accent: 'text-brand-600 dark:text-brand-400',
     visual: 'dev',
   },
   {
@@ -37,9 +34,8 @@ export const SERVICES = [
       'Collecte, nettoyage et analyse de données',
     ],
     tech: ['Python', 'Scikit-learn', 'TensorFlow', 'Power BI', 'SQL'],
-    icon: Database,
-    gradient: 'from-purple-500 to-fuchsia-600',
-    accent: 'text-purple-600 dark:text-purple-400',
+    gradient: 'from-brand-700 to-brand-900',
+    accent: 'text-brand-600 dark:text-brand-400',
     visual: 'data',
   },
   {
@@ -56,9 +52,8 @@ export const SERVICES = [
       'Sensibilisation de vos équipes',
     ],
     tech: ['OWASP', "Tests d'intrusion", 'Sécurité cloud', 'Cryptographie'],
-    icon: Shield,
-    gradient: 'from-rose-500 to-orange-500',
-    accent: 'text-rose-600 dark:text-rose-400',
+    gradient: 'from-slate-700 to-slate-950',
+    accent: 'text-brand-600 dark:text-brand-400',
     visual: 'security',
   },
   {
@@ -75,9 +70,8 @@ export const SERVICES = [
       'Supervision, sauvegardes et haute disponibilité',
     ],
     tech: ['Linux', 'Docker', 'Nginx', 'CI/CD', 'Cloud'],
-    icon: Cloud,
-    gradient: 'from-sky-500 to-cyan-600',
-    accent: 'text-sky-600 dark:text-sky-400',
+    gradient: 'from-brand-500 to-brand-800',
+    accent: 'text-brand-600 dark:text-brand-400',
     visual: 'cloud',
   },
 ];

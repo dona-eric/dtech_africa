@@ -35,7 +35,7 @@ Site statique (React + Vite) : pas de serveur applicatif, les formulaires passen
 ## Structure
 
 ```
-public/                 favicons, og-image.jpg, site.webmanifest, .htaccess (Apache)
+public/                 logos, favicons, og-image.jpg, site.webmanifest, .htaccess (Apache)
 src/
   App.jsx               routes
   pages/                une page par route
@@ -44,8 +44,9 @@ src/
   data/                 contenu partagé : services.js, projects.js, formations.js
   config/site.js        nom du site, description par défaut, adresse du site
   hooks/usePageMeta.js  titre et balises SEO de chaque page
-  SERVICES/             mail-service.js (envoi via EmailJS)
-  assets/               photos de l'équipe
+  lib/                  mail-service.js (envoi via EmailJS)
+  assets/               photos de l'équipe ; brand/ : photos d'illustration de la charte
+bio.md                  biographies de l'équipe
 nginx.conf              configuration pour un serveur Nginx
 vite.config.js          build + génération de robots.txt / sitemap.xml
 ```
@@ -71,7 +72,7 @@ Le détail est dans `.env.example`. Toutes les variables `VITE_*` finissent dans
 | `VITE_SITE_URL` | Adresse publique du site, sans `/` final (ex. `https://www.dtech-africa.com`). Indispensable en production : URL canonique, aperçus de partage, `sitemap.xml`. |
 | `VITE_PUBLIC_KEY`, `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID` | EmailJS |
 | `VITE_RECAPTCHA_SITE_KEY` | Clé de site reCAPTCHA v2 |
-| `VITE_MAIL_TO`, `VITE_MAIL_FROM_NAME`, `VITE_PHONE_NUMBER`, `VITE_ADRESS` | Coordonnées affichées (Contact, footer, lien WhatsApp) |
+| `VITE_MAIL_TO`, `VITE_PHONE_NUMBER`, `VITE_ADRESS` | Coordonnées affichées (Contact, footer, lien WhatsApp) |
 
 ---
 
@@ -80,8 +81,28 @@ Le détail est dans `.env.example`. Toutes les variables `VITE_*` finissent dans
 - **Services, projets, formations** : fichiers de `src/data/`. Une modification apparaît partout (accueil et page dédiée).
 - **Équipe, chiffres clés** : tableaux en haut de `src/pages/About.jsx`. Photos dans `src/assets/` (600 px de large minimum).
 - **Coordonnées** : fichier `.env`.
-- **Couleurs** : classes Tailwind dans les composants ; config dans `tailwind.config.cjs`.
+- **Couleurs et polices** : voir « Identité visuelle » ci-dessous.
 - **Nouvelle page** : l'ajouter dans `src/App.jsx`, appeler `usePageMeta` dans la page, et l'ajouter à `SITEMAP_PAGES` dans `vite.config.js`.
+
+---
+
+## Identité visuelle
+
+Le site applique la charte graphique de l'entreprise (`docs/charte-graphique-dtech-africa.pdf`, document interne non versionné : le demander à l'équipe).
+
+| Élément | Charte | Sur le site |
+|---|---|---|
+| Couleur principale | Bleu roi profond `#18499A` | `brand-600` (nuances `brand-50` à `brand-950`) |
+| Couleur secondaire | Noir absolu `#000000` | gris neutres `slate-*`, jusqu'à `slate-950` = noir |
+| Grands titres | Bodoni MT Bold | Libre Bodoni (`font-display`, appliquée aux `h1` et `h2`) |
+| Sous-titres, boutons, menus | Arial Rounded MT Bold | Nunito (`font-ui`) |
+| Texte courant | Myriad Pro | Source Sans 3 (`font-sans`) |
+
+- Les trois polices de la charte sont payantes : le site utilise leurs équivalents libres les plus proches (Google Fonts). Pour passer aux polices exactes, il faut une licence web, puis changer `index.html` et `tailwind.config.cjs`.
+- Couleurs et polices sont définies dans `tailwind.config.cjs` ; les règles de typographie sont dans `src/index.css`.
+- **Ne pas utiliser d'autres couleurs** (`indigo-*`, `purple-*`…). Seules exceptions : le vert et le rouge des messages de succès et d'erreur.
+- Logo : `public/logo-blue.png` sur fond clair, `public/logo-white.png` sur fond bleu ou noir. Ne pas l'étirer ni le modifier ; taille minimale de la charte : 120 px (respectée dans le pied de page ; l'en-tête utilise une version réduite, comme les icônes).
+- Motifs : la vague (pied de page) et le réseau de nœuds du logo (`NetworkMotif` dans `src/components/ui/motion.jsx`).
 
 ---
 
@@ -110,8 +131,13 @@ Après la mise en ligne :
 
 ## Équipe
 
-- **Eric KOULODJI** : Data Scientist & Ingénieur Machine Learning
-- **Raymond A. ODOUNHITAN** : Développeur Web Full-Stack & DevSecOps
+- **Dona Eric KOULODJI** : CEO & Founder
+- **Raymond ODOUNHITAN** : CEO & CTO
+- **Aziz TEHOUNDE** : Co-Founder & Chimiste
+- **Toussaint TOVITCHEDE** : Statisticien & Data Analyst
+- **Moniquèse AVOCEVOU** : Marketing digital & Directrice de la communication
+
+Les biographies complètes sont dans `bio.md`.
 
 ## Licence
 

@@ -2,17 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Typographie de la charte graphique DTech-Africa (docs/charte-graphique-dtech-africa.pdf).
+ * Les polices sont déclarées dans tailwind.config.cjs et chargées dans index.html.
+ *   - texte courant          : font-sans    (Source Sans 3, proche de Myriad Pro)
+ *   - grands titres h1 et h2 : font-display (Libre Bodoni, proche de Bodoni MT Bold)
+ *   - sous-titres, boutons, menus, étiquettes, texte en gras : font-ui (Nunito, proche d'Arial Rounded MT Bold)
+ */
 @layer base {
   body {
     margin: 0;
-    @apply bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-50;
+    @apply font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50;
+    font-size: 1.0625rem; /* Source Sans 3 est un peu plus petite à l'œil que la moyenne */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+
+  h3, h4, h5, h6, button, label, summary {
+    @apply font-ui;
   }
 
   code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
   }
+}
+
+/* Tout texte mis en valeur (medium, semi-gras, gras) passe dans la police d'interface,
+   sauf à l'intérieur des grands titres, qui restent en Bodoni. */
+:where(.font-medium, .font-semibold, .font-bold, .font-extrabold):not(h1, h2, h1 *, h2 *, .font-display, .font-sans) {
+  font-family: theme('fontFamily.ui');
 }
 
 /* Largeur maximale du contenu sur tout le site */

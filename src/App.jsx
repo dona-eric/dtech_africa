@@ -30,7 +30,7 @@ export default function App() {
         <main className="flex-1 pt-20">
           <Suspense fallback={
             <div className="flex justify-center items-center h-screen">
-              <div className="text-xl text-indigo-600 dark:text-indigo-400">Chargement...</div>
+              <div className="text-xl text-brand-600 dark:text-brand-400">Chargement...</div>
             </div>
           }>
             <Routes>

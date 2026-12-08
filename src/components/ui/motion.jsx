@@ -22,7 +22,7 @@ export function SectionHeader({ badge, title, subtitle, className = '' }) {
       className={`max-w-3xl mx-auto text-center mb-14 ${className}`}
     >
       {badge && (
-        <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 rounded-full mb-4">
+        <span className="inline-block px-4 py-1.5 text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300 rounded-full mb-4">
           {badge}
         </span>
       )}
@@ -89,7 +89,7 @@ export function TiltCard({ children, className = '', max = 8 }) {
 }
 
 // Halos de couleur flous qui dérivent lentement en arrière-plan d'une section
-export function AnimatedBlobs({ colors = ['bg-indigo-400/20 dark:bg-indigo-500/10', 'bg-purple-400/20 dark:bg-purple-500/10'] }) {
+export function AnimatedBlobs({ colors = ['bg-brand-400/20 dark:bg-brand-500/10', 'bg-brand-400/20 dark:bg-brand-500/10'] }) {
   const reduce = useReducedMotion();
   return (
     <>
@@ -106,5 +106,38 @@ export function AnimatedBlobs({ colors = ['bg-indigo-400/20 dark:bg-indigo-500/1
         transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
       />
     </>
+  );
+}
+
+// Motif « réseau » repris du logo (nœuds reliés) : décor discret, à colorer avec une classe text-*
+export function NetworkMotif({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="6"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={`pointer-events-none ${className}`}
+    >
+      <path d="M93.1 94.2 49.5 57.6M105.5 92.9l29.7-38.2M108.8 101.7l49.5 9.6M98.5 108.9l-8.2 49.3M91.3 102.4l-41.6 11.5" />
+      <circle cx="100" cy="100" r="9" />
+      <circle cx="38" cy="48" r="15" />
+      <circle cx="142" cy="46" r="11" />
+      <circle cx="172" cy="114" r="14" />
+      <circle cx="88" cy="172" r="14" />
+      <circle cx="42" cy="116" r="8" />
+    </svg>
+  );
+}
+
+// Vague de la charte graphique : transition entre deux sections.
+// La couleur vient d'une classe text-* (celle de la section du dessous).
+export function Wave({ className = '' }) {
+  return (
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none" fill="currentColor" aria-hidden="true" className={`block w-full ${className}`}>
+      <path d="M0,22 C0,52 60,60 180,58 C520,52 900,8 1300,2 C1400,0 1440,10 1440,30 L1440,90 L0,90 Z" />
+    </svg>
   );
 }

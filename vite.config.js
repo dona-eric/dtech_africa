@@ -38,6 +38,7 @@ function seoPlugin(siteUrl) {
             '@context': 'https://schema.org',
             '@type': 'Organization',
             name: 'DTech-Africa',
+            alternateName: 'Digital Technology of Africa',
             url: `${url}/`,
             logo: `${url}/favicon-512.png`,
             description:

@@ -1,8 +1,6 @@
 // src/data/formations.js
 // Catalogue des formations : utilisé par la page Formations et la page d'accueil.
 
-import { Brain, Code, BarChart2, Shield } from 'lucide-react';
-
 // Données des formations
 export const FORMATIONS_DATA = [
   {
@@ -15,10 +13,8 @@ export const FORMATIONS_DATA = [
     target: "Développeurs, Data Scientists juniors, Ingénieurs",
     duration: "4 semaines",
     modalite: "En ligne & Présentiel",
-    icon: Brain,
-    color: "bg-indigo-600",
-    gradient: "from-indigo-500 to-blue-600",
-    badgeColor: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300"
+    color: "bg-brand-600",
+    gradient: "from-brand-500 to-brand-600"
   },
   {
     id: 2,
@@ -30,10 +26,8 @@ export const FORMATIONS_DATA = [
     target: "Développeurs débutants et intermédiaires",
     duration: "6 semaines",
     modalite: "En ligne & Présentiel",
-    icon: Code,
-    color: "bg-purple-600",
-    gradient: "from-purple-500 to-fuchsia-600",
-    badgeColor: "bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300"
+    color: "bg-brand-600",
+    gradient: "from-brand-700 to-brand-900"
   },
   {
     id: 3,
@@ -45,10 +39,8 @@ export const FORMATIONS_DATA = [
     target: "Analystes, chefs de projet, étudiants",
     duration: "3 semaines",
     modalite: "En ligne & Présentiel",
-    icon: BarChart2,
-    color: "bg-emerald-600",
-    gradient: "from-emerald-500 to-teal-600",
-    badgeColor: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300"
+    color: "bg-brand-600",
+    gradient: "from-brand-600 to-slate-950"
   },
   {
     id: 4,
@@ -60,9 +52,7 @@ export const FORMATIONS_DATA = [
     target: "Administrateurs système, développeurs, ingénieurs IT",
     duration: "5 semaines",
     modalite: "En ligne",
-    icon: Shield,
-    color: "bg-rose-600",
-    gradient: "from-rose-500 to-orange-500",
-    badgeColor: "bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300"
+    color: "bg-brand-600",
+    gradient: "from-slate-700 to-slate-950"
   },
 ];

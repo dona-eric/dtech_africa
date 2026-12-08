@@ -4,11 +4,12 @@
 
 import React, { useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { sendEmail } from '../SERVICES/mail-service.js';
+import { sendEmail } from '../lib/mail-service.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function NewsletterForm({ className = '', inputClassName = '', buttonClassName = '', messageClassName = '' }) {
+// onColor : à activer quand le formulaire est posé sur un aplat de couleur (messages en blanc)
+export default function NewsletterForm({ className = '', inputClassName = '', buttonClassName = '', messageClassName = '', onColor = false }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState(null); // null | 'sending' | 'success' | 'error' | 'invalid'
 
@@ -65,7 +66,7 @@ export default function NewsletterForm({ className = '', inputClassName = '', bu
         </button>
       </form>
       {msg && (
-        <p role="status" className={`mt-3 text-sm ${msg.tone} ${messageClassName}`}>
+        <p role="status" className={`mt-3 text-sm ${onColor ? 'text-white font-semibold' : msg.tone} ${messageClassName}`}>
           {msg.text}
         </p>
       )}
